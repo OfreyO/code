@@ -124,7 +124,11 @@ const isModrinthLinkedModpack = computed(
 			!!instance.value.link.modpack_project_id &&
 			!!instance.value.link.modpack_version_id),
 )
-const isImportedModpack = computed(() => instance.value.link?.type === 'imported_modpack')
+const importedModpackLink = computed(() => {
+	const link = instance.value.link
+	return link?.type === 'imported_modpack' || link?.type === 'curseforge_modpack' ? link : null
+})
+const isImportedModpack = computed(() => importedModpackLink.value !== null)
 const isSharedInstanceManagedModpack = managedContentPolicy.isManagedModpack
 const canUnlinkSharedInstance = managedContentPolicy.canUnlink
 
@@ -245,12 +249,12 @@ provideInstallationSettings({
 	busyMessage: installationSettingsBusyMessage,
 	skipNonEssentialWarnings,
 	modpack: computed(() => {
-		if (isImportedModpack.value && instance.value.link?.type === 'imported_modpack') {
+		if (importedModpackLink.value) {
 			return {
 				iconUrl: instance.value.icon_path,
-				title: instance.value.link.name ?? instance.value.name,
-				versionNumber: instance.value.link.version_number ?? undefined,
-				filename: instance.value.link.filename ?? undefined,
+				title: importedModpackLink.value.name ?? instance.value.name,
+				versionNumber: importedModpackLink.value.version_number ?? undefined,
+				filename: importedModpackLink.value.filename ?? undefined,
 			}
 		}
 		if (!modpackInfo.value) return null

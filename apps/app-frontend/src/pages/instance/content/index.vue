@@ -133,6 +133,11 @@ import { useManagedContentPolicy } from '@/composables/instances/use-managed-con
 import { useSyncedPackActions } from '@/composables/instances/use-synced-pack-actions'
 import { useAppEvent } from '@/composables/use-app-event'
 import { useAppSettings } from '@/composables/use-app-settings.ts'
+import {
+	curseForgeVersionLabel,
+	getCurseForgeVersions,
+	isCurseForgeId,
+} from '@/features/curseforge/content'
 import { linkedModpackContentCountsQueryOptions } from '@/features/instances/queries'
 import { enableInstanceSandbox } from '@/features/sandbox/enable-instance-sandbox'
 import { useOfferSandbox } from '@/features/sandbox/use-offer-sandbox'
@@ -157,6 +162,10 @@ import { get as getSettings, set as setSettings } from '@/helpers/settings'
 import { set_synced_pack_enabled, syncedPackKeys } from '@/helpers/synced-packs'
 import type { CacheBehaviour } from '@/helpers/types'
 import { highlightModInInstance } from '@/helpers/utils.js'
+import {
+	getCurseForgeErrorMessage,
+	installCurseForgeMod,
+} from '@/platform/app-lib/curseforge/commands'
 import { injectContentInstall } from '@/providers/content-install'
 
 import { injectInstancePage } from '../instance-context'
@@ -321,7 +330,11 @@ const localImportedModpackUnlinked = ref(false)
 
 const localImportedModpackProject = computed<ManagedContentProject | null>(() => {
 	const link = instance.value.link
-	if (localImportedModpackUnlinked.value || link?.type !== 'imported_modpack') return null
+	if (
+		localImportedModpackUnlinked.value ||
+		(link?.type !== 'imported_modpack' && link?.type !== 'curseforge_modpack')
+	)
+		return null
 
 	return {
 		id: link.filename ?? instance.value.id,
@@ -703,6 +716,18 @@ function mergeVersionIntoList(
 }
 
 async function getUpdaterProjectVersions(projectId: string, pinnedVersionId?: string) {
+	if (isCurseForgeId(projectId)) {
+		const type = projects.value.find((p) => p.project?.id === projectId)?.project_type ?? 'mod'
+		return getCurseForgeVersions(
+			projectId,
+			instance.value.game_version,
+			instance.value.loader,
+			type,
+		).catch((err) => {
+			handleError(new Error(getCurseForgeErrorMessage(err)))
+			return []
+		})
+	}
 	let fetchError: unknown = null
 	let versions = (await get_project_versions(projectId, 'bypass').catch((err) => {
 		fetchError = err
@@ -1027,7 +1052,11 @@ async function getDeleteDependencyWarning(items: ContentItem[]) {
 	const deletingIds = new Set(items.map(getContentItemId))
 	const remainingItems = projects.value.filter((item) => !deletingIds.has(getContentItemId(item)))
 	const versionIds = [
-		...new Set(remainingItems.map((item) => item.version?.id).filter((id): id is string => !!id)),
+		...new Set(
+			remainingItems
+				.map((item) => item.version?.id)
+				.filter((id): id is string => !!id && !isCurseForgeId(id)),
+		),
 	]
 
 	if (versionIds.length === 0) return null
@@ -1076,9 +1105,46 @@ const bulkUpdateMutation = useMutation({
 	onError: (error) => handleError(error),
 })
 
+function projectUrl(item: ContentItem) {
+	if (!isCurseForgeId(item.project?.id))
+		return 'https://modrinth.com/' + item.project_type + '/' + item.project?.slug
+	const paths: Record<string, string> = {
+		mod: 'mc-mods',
+		resourcepack: 'texture-packs',
+		shader: 'shaders',
+		datapack: 'data-packs',
+		modpack: 'modpacks',
+	}
+	return (
+		'https://www.curseforge.com/minecraft/' +
+		paths[item.project_type ?? 'mod'] +
+		'/' +
+		item.project?.slug
+	)
+}
+
+async function applyContentVersion(mod: ContentItem, versionId: string) {
+	const projectId = mod.project?.id
+	const instanceId = instance.value.id
+	if (projectId && isCurseForgeId(projectId)) {
+		if (!isCurseForgeId(versionId)) throw new Error('Invalid CurseForge version')
+		await installCurseForgeMod(
+			instanceId,
+			Number(projectId.slice(3)),
+			Number(versionId.slice(3)),
+		).catch((err) => {
+			throw new Error(getCurseForgeErrorMessage(err))
+		})
+		await queryClient.invalidateQueries({ queryKey: instanceKeys.contentUpdateCheck(instanceId) })
+		return
+	}
+	await switch_project_version_with_dependencies(instanceId, mod.file_path!, versionId)
+}
+
 async function bulkUpdateSelections(selections: UpdateAllSelection[]) {
 	if (isInstanceBusy.value || bulkUpdateMutation.isPending.value) return
 	const instanceId = instance.value.id
+	const external: { item: ContentItem; version: Labrinth.Versions.v2.Version }[] = []
 	const updates = selections.flatMap((selection) => {
 		const item =
 			projects.value.find((project) => getContentItemId(project) === selection.id) ??
@@ -1090,10 +1156,17 @@ async function bulkUpdateSelections(selections: UpdateAllSelection[]) {
 			item.version?.id === selection.version.id
 		)
 			return []
+		if (isCurseForgeId(item.project?.id)) {
+			external.push({ item, version: selection.version })
+			return []
+		}
 		return [{ project_path: item.file_path, version_id: selection.version.id }]
 	})
-	if (!updates.length) return
-	await bulkUpdateMutation.mutateAsync({ instanceId, updates })
+	if (updates.length) await bulkUpdateMutation.mutateAsync({ instanceId, updates })
+	for (const { item, version } of external) {
+		if (instance.value.id !== instanceId) return
+		await switchProjectVersion(item, version)
+	}
 }
 
 async function updateProject(mod: ContentItem) {
@@ -1103,11 +1176,7 @@ async function updateProject(mod: ContentItem) {
 
 	try {
 		const updateVersionId = mod.update_version_id!
-		await switch_project_version_with_dependencies(
-			instance.value.id,
-			mod.file_path,
-			updateVersionId,
-		)
+		await applyContentVersion(mod, updateVersionId)
 	} catch (err) {
 		handleError(err as Error)
 		throw err
@@ -1123,10 +1192,8 @@ async function switchProjectVersion(mod: ContentItem, version: Labrinth.Versions
 	const operation = beginContentOperation(mod)
 	if (!operation) return
 
-	const oldPath = mod.file_path
-
 	try {
-		await switch_project_version_with_dependencies(instance.value.id, oldPath, version.id)
+		await applyContentVersion(mod, version.id)
 	} catch (err) {
 		handleError(err as Error)
 	} finally {
@@ -1435,6 +1502,7 @@ async function fetchAndSpliceVersion(
 	onError?: (err: unknown) => void,
 	requestId = activeUpdateRequestId.value,
 ) {
+	if (isCurseForgeId(versionId)) return
 	const fullVersion = (await get_version(versionId, cacheBehaviour).catch(
 		onError ?? (() => null),
 	)) as Labrinth.Versions.v2.Version | null
@@ -1572,7 +1640,7 @@ async function handleShareItems(
 		case 'urls':
 			text = source
 				.filter((x) => x.project?.slug)
-				.map((x) => `https://modrinth.com/${x.project_type}/${x.project?.slug}`)
+				.map((x) => projectUrl(x))
 				.join('\n')
 			break
 		case 'markdown':
@@ -1580,7 +1648,7 @@ async function handleShareItems(
 				.map((x) => {
 					const name = x.project?.title ?? x.file_name
 					if (x.project?.slug) {
-						return `[${name}](https://modrinth.com/${x.project_type}/${x.project.slug})`
+						return `[${name}](${projectUrl(x)})`
 					}
 					return name
 				})
@@ -1611,9 +1679,7 @@ function getOverflowOptions(item: ContentItem): ButtonMenuOption[] {
 			label: formatMessage(commonMessages.copyLinkButton),
 			icon: ClipboardCopyIcon,
 			action: async () => {
-				await navigator.clipboard.writeText(
-					`https://modrinth.com/${item.project_type}/${item.project?.slug}`,
-				)
+				await navigator.clipboard.writeText(projectUrl(item))
 			},
 		})
 	}
@@ -1699,6 +1765,7 @@ function contentVersionLabel(item: ContentItem): string {
 }
 
 provideContentManager({
+	externalUpdates: { matches: isCurseForgeId, versions: (id) => getUpdaterProjectVersions(id) },
 	items: mergedProjects,
 	loading,
 	error: ref(null),
@@ -1737,7 +1804,12 @@ provideContentManager({
 	confirmAction: packActions.confirmAction,
 	confirmDeleteItems: packActions.confirmDeleteItems,
 	getDeleteDependencyWarning,
-	refresh: () => initProjects('must_revalidate'),
+	refresh: async () => {
+		await initProjects('must_revalidate')
+		await queryClient.invalidateQueries({
+			queryKey: instanceKeys.contentUpdateCheck(instance.value.id),
+		})
+	},
 	browse: handleBrowseContent,
 	uploadFiles: handleUploadFiles,
 	hasUpdateSupport: true,
@@ -1767,16 +1839,28 @@ provideContentManager({
 			title: item.embedded_metadata?.name ?? item.file_name.replace('.disabled', ''),
 			icon_url: item.embedded_metadata?.icon_url ?? null,
 		},
-		projectLink: item.project?.id
-			? { path: `/project/${item.project.id}`, query: { i: instancePage.instanceId.value } }
-			: undefined,
-		version: item.version ?? {
-			id: item.file_name,
-			version_number: contentVersionLabel(item),
-			file_name: item.file_name,
-		},
-		versionLink:
-			item.project?.id && item.version?.id
+		projectLink: isCurseForgeId(item.project?.id)
+			? projectUrl(item)
+			: item.project?.id
+				? { path: `/project/${item.project.id}`, query: { i: instancePage.instanceId.value } }
+				: undefined,
+		version:
+			item.version && isCurseForgeId(item.version.id)
+				? {
+						...item.version,
+						version_number: curseForgeVersionLabel(
+							item.version.version_number,
+							instance.value.game_version,
+						),
+					}
+				: (item.version ?? {
+						id: item.file_name,
+						version_number: contentVersionLabel(item),
+						file_name: item.file_name,
+					}),
+		versionLink: isCurseForgeId(item.version?.id)
+			? projectUrl(item) + '/files/' + item.version!.id.slice(3)
+			: item.project?.id && item.version?.id
 				? {
 						path: `/project/${item.project.id}/version/${item.version.id}`,
 						query: { i: instancePage.instanceId.value },
@@ -1785,7 +1869,7 @@ provideContentManager({
 		owner: item.owner
 			? {
 					...item.owner,
-					link: contentOwnerLink(item.owner),
+					link: isCurseForgeId(item.owner.id) ? undefined : contentOwnerLink(item.owner),
 				}
 			: undefined,
 		external: item.external ?? !item.project,

@@ -656,6 +656,56 @@ impl<'a> InstanceContent<'a> {
     }
 }
 
+pub(crate) async fn install_curseforge_file(
+    instance_id: &str,
+    mod_id: u64,
+    dependency: bool,
+    request: InstallContent<'_>,
+    state: &State,
+) -> crate::Result<String> {
+    let content = InstanceContent::lock(instance_id, state).await?;
+    let paths=sqlx::query_scalar::<_,String>(
+        "SELECT i.relative_path FROM instance_files i JOIN curseforge_files f ON f.sha1=i.sha1
+         WHERE i.instance_id=? AND i.missing=0 AND f.mod_id=?")
+         .bind(&content.instance.id).bind(mod_id as i64).fetch_all(&state.pool).await?;
+    if paths.len() > 1 {
+        bail!(ErrorKind::ContentStoreError(
+            "Multiple installed files for this CurseForge project".into()
+        ));
+    }
+    let previous_path = paths.first().map(String::as_str);
+    if let Some(path) = previous_path {
+        if dependency {
+            return Ok(path.to_string());
+        }
+        let locked = content_rows::get_locked_instance_file_ids(
+            &content.instance.id,
+            &state.pool,
+        )
+        .await?;
+        if let Some(file) = content_rows::get_instance_file_by_relative_path(
+            &content.instance.id,
+            path,
+            &state.pool,
+        )
+        .await?
+            && locked.contains(&file.id)
+        {
+            bail!(ErrorKind::ContentStoreError("Content is locked".into()));
+        }
+    }
+    match content
+        .apply_change(ContentChange::Install(InstallContent {
+            previous_path,
+            ..request
+        }))
+        .await?
+    {
+        ContentChangeResult::File(file) => Ok(file.relative_path),
+        _ => unreachable!("install mutations return a content path"),
+    }
+}
+
 pub(crate) async fn install_stored_file(
     instance_id: &str,
     request: InstallContent<'_>,

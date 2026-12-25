@@ -35,6 +35,8 @@ const props = withDefaults(
 		disabled?: boolean
 	}>(),
 	{
+		isPrimary: undefined,
+		isSubpage: undefined,
 		disabled: false,
 	},
 )

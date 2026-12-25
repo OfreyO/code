@@ -131,21 +131,6 @@
   "app.action-bar.view-logs": {
     "message": "צפה בלוגים"
   },
-  "app.ads-consent.accept": {
-    "message": "קבל הכל"
-  },
-  "app.ads-consent.body": {
-    "message": "פרסומות מאפשרות את הפעילות של Modrinth ואת הון התשלום ליוצרים. ייתכן כי השותפים שלנו ישמרו או יגשו לעוגיות באפליקציה על מנת להגיש פרסומות אישיות ולמדוד ביצועים."
-  },
-  "app.ads-consent.manage": {
-    "message": "ניהול העדפות"
-  },
-  "app.ads-consent.reject": {
-    "message": "דחה הכל"
-  },
-  "app.ads-consent.title": {
-    "message": "הפרטיות שלך ואיך פרסומות תומכות בModrinth"
-  },
   "app.appearance-settings.compact-mode.description": {
     "message": "הצג התקנות בפריסת שורות קומפקטית."
   },
@@ -165,7 +150,7 @@
     "message": "הסתר שם משתמש"
   },
   "app.appearance-settings.minimize-launcher.description": {
-    "message": "מזער את אפליקציית Modrinth בעת הפעלת Minecraft."
+    "message": "מזער את אפליקציית Curserinth בעת הפעלת Minecraft."
   },
   "app.appearance-settings.minimize-launcher.title": {
     "message": "הקטן אפליקציה"
@@ -525,7 +510,7 @@
     "message": "קפוץ פנימה"
   },
   "app.hosting.update-required.description": {
-    "message": "עליך לעדכן בכדי להשתמש ב- Modrinth Hosting דרך אפליקציית ה Modrinth"
+    "message": "עליך לעדכן בכדי להשתמש ב- Modrinth Hosting דרך אפליקציית ה Curserinth"
   },
   "app.hosting.update-required.download": {
     "message": "הורד על מנת לעדכן"
@@ -534,7 +519,7 @@
     "message": "רובוט Modrinth מתרגש"
   },
   "app.hosting.update-required.title": {
-    "message": "אפליקציית ה- Modrinth דורשת עדכון"
+    "message": "אפליקציית ה- Curserinth דורשת עדכון"
   },
   "app.install.phase.downloading_content": {
     "message": "מוריד תוכן"
@@ -633,7 +618,7 @@
     "message": "השינויים שלך עדיין לא נשמרו"
   },
   "app.instance.admonitions.shared-instance.owner-update-body": {
-    "message": "פרסמת עדכון להתקן משותף זה מהורדה נוספת של Modrinth. הורד את השינויים האחרונים כדי להמשיך לנהל התקן זה מכאן."
+    "message": "פרסמת עדכון להתקן משותף זה מהורדה נוספת של Curserinth. הורד את השינויים האחרונים כדי להמשיך לנהל התקן זה מכאן."
   },
   "app.instance.admonitions.shared-instance.owner-update-button": {
     "message": "הורד עדכון"
@@ -1320,7 +1305,7 @@
     "message": "{unpublishCount, plural, one {המופע המשותף # שבבעלותך יימחק משרתי Modrinth, ואנשים המשתמשים בו} other {המופעים המשותפים # שבבעלותך יימחקו משרתי Modrinth, ואנשים המשתמשים בהם}} יפסיקו לקבל עדכונים. {leaveCount, plural, one {תאבד גישה למופע המשותף השני ותצטרך הזמנה חדשה כדי להצטרף אליו מחדש.} other {תאבד גישה ל-# המופעים המשותפים האחרים ותצטרך הזמנה חדשה כדי להצטרף אליהם מחדש.}} כולם יוסרו מהספרייה שלך."
   },
   "app.library.unpublish-shared-instance.modal.admonition-body": {
-    "message": "{count, plural, one {פעולה זו מוחקת את המופע המשותף משרתי Modrinth. אנשים המשתמשים בו באפליקציית Modrinth יפסיקו לקבל עדכונים, והוא יוסר מהספרייה שלך.} other {פעולה זו מוחקת את המופעים המשותפים הללו משרתי Modrinth. אנשים המשתמשים בהם באפליקציית Modrinth יפסיקו לקבל עדכונים, והם יוסרו מהספרייה שלך.}}"
+    "message": "{count, plural, one {פעולה זו מוחקת את המופע המשותף משרתי Modrinth. אנשים המשתמשים בו באפליקציית Curserinth יפסיקו לקבל עדכונים, והוא יוסר מהספרייה שלך.} other {פעולה זו מוחקת את המופעים המשותפים הללו משרתי Modrinth. אנשים המשתמשים בהם באפליקציית Curserinth יפסיקו לקבל עדכונים, והם יוסרו מהספרייה שלך.}}"
   },
   "app.modal.install-to-play.additional-context": {
     "message": "הוספת הקשר"
@@ -2030,9 +2015,6 @@
   "app.settings.operating-system.macos": {
     "message": "macOS"
   },
-  "app.settings.privacy.ads-consent.intro": {
-    "message": "פרסומות מאפשרות את Modrinth ומממנות תשלומים ליוצרים. השותפים שלנו עשויים לאחסן או לגשת לקובצי Cookie באפליקציה כדי להתאים אישית מודעות ולמדוד ביצועים. באפשרותך לבטל את הסכמתך או לנהל את ההעדפות שלך למטה."
-  },
   "app.settings.privacy.telemetry.description": {
     "message": "Modrinth אוספת נתוני ניתוח ושימוש, כגון אילו תכונות נעשה בהן שימוש, כדי לעזור לנו לשפר את האפליקציה. נתונים אלה אינם מקושרים לשם, לדוא\"ל או לחשבון Modrinth שלך. על ידי השבתת אפשרות זו, אתה מבטל את הסכמתך והנתונים שלך לא ייאספו עוד."
   },
@@ -2147,12 +2129,6 @@
   "app.settings.tabs.window": {
     "message": "חלון"
   },
-  "app.settings.troubleshooting.report-ad.copied": {
-    "message": "מועתק"
-  },
-  "app.settings.troubleshooting.report-ad.description": {
-    "message": "ראיתם מודעה לא הולמת או פוגענית? העתיקו את הפרטים שלה בזמן שהיא מוצגת ושלחו אותם ל-<support>תמיכה של Modrinth</support>. נבדוק אותה ונסיר אותה."
-  },
   "app.shared-instance.lock-notice.reason": {
     "message": "סיבה"
   },
@@ -2220,13 +2196,13 @@
     "message": "מחק"
   },
   "app.update-popup.body.download-complete": {
-    "message": "Modrinth App v{version} סיימה את תהליך ההורדה. יש לרענן כדי לעדכן עכשיו, או באופן אוטומטי בעת סגירת האפליקציה."
+    "message": "Curserinth App v{version} סיימה את תהליך ההורדה. יש לרענן כדי לעדכן עכשיו, או באופן אוטומטי בעת סגירת האפליקציה."
   },
   "app.update-popup.body.linux": {
-    "message": "Modrinth App v{version} זמין. יש להשתמש במנהל חבילות שלך כדי לעדכן בשביל התכונות החדשות ותיקונים!"
+    "message": "Curserinth App v{version} זמין. יש להשתמש במנהל חבילות שלך כדי לעדכן בשביל התכונות החדשות ותיקונים!"
   },
   "app.update-popup.body.metered": {
-    "message": "Modrinth App v{version} זמינה עכשיו! בגלל החיבור לפי שימוש, לא הורדנו אותה אוטומטית."
+    "message": "Curserinth App v{version} זמינה עכשיו! בגלל החיבור לפי שימוש, לא הורדנו אותה אוטומטית."
   },
   "app.update-popup.changelog": {
     "message": "יומן שינויים"
@@ -2352,7 +2328,7 @@
     "message": "זה משפיע רק על המופע המקומי שלך. התוכן המותקן שלך יישאר במכשיר זה, והמופע המשותף ואנשים אחרים המשתמשים בו לא יושפעו."
   },
   "installation-settings.unpublish-shared-instance.modal.admonition-body": {
-    "message": "פעולה זו מוחקת את המופע המשותף משרתי Modrinth. אנשים המשתמשים בו באפליקציית Modrinth יפסיקו לקבל עדכונים, אך המופע המקומי שלך והתוכן שלו יישארו במכשיר זה."
+    "message": "פעולה זו מוחקת את המופע המשותף משרתי Modrinth. אנשים המשתמשים בו באפליקציית Curserinth יפסיקו לקבל עדכונים, אך המופע המקומי שלך והתוכן שלו יישארו במכשיר זה."
   },
   "instance.action.repair": {
     "message": "תיקון"

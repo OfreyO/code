@@ -15,7 +15,7 @@ pub enum ModrinthAuthFlow {
     SignUp,
 }
 
-#[tracing::instrument]
+#[tracing::instrument(skip_all)]
 pub async fn authenticate_begin_flow(
     flow: ModrinthAuthFlow,
 ) -> crate::Result<&'static str> {
@@ -35,7 +35,7 @@ pub async fn authenticate_begin_flow(
     })
 }
 
-#[tracing::instrument]
+#[tracing::instrument(skip_all)]
 pub async fn authenticate_finish_flow(
     code: &str,
 ) -> crate::Result<ModrinthCredentials> {
@@ -63,7 +63,7 @@ pub async fn authenticate_finish_flow(
     Ok(creds)
 }
 
-#[tracing::instrument]
+#[tracing::instrument(skip_all)]
 pub async fn logout() -> crate::Result<()> {
     let state = crate::State::get().await?;
     let was_signed_in = ModrinthCredentials::get_active(&state.pool)
@@ -85,13 +85,13 @@ pub async fn logout() -> crate::Result<()> {
     Ok(())
 }
 
-#[tracing::instrument]
+#[tracing::instrument(skip_all)]
 pub async fn get_all() -> crate::Result<Vec<ModrinthCredentials>> {
     let state = crate::State::get().await?;
     ModrinthCredentials::get_all(&state.pool).await
 }
 
-#[tracing::instrument]
+#[tracing::instrument(skip_all)]
 pub async fn set_active(user_id: &str) -> crate::Result<()> {
     let state = crate::State::get().await?;
     let users = ModrinthCredentials::get_all(&state.pool).await?;
@@ -113,7 +113,7 @@ pub async fn set_active(user_id: &str) -> crate::Result<()> {
 /// Set `initial_session_validation_failed` when the account is removed
 /// because its stored session was invalid when the app started, so the
 /// sign-out is recorded as a failed refresh.
-#[tracing::instrument]
+#[tracing::instrument(skip_all)]
 pub async fn remove_user(
     user_id: &str,
     initial_session_validation_failed: bool,
@@ -151,7 +151,7 @@ async fn reconnect_friends(state: &crate::State) -> crate::Result<()> {
     Ok(())
 }
 
-#[tracing::instrument]
+#[tracing::instrument(skip_all)]
 pub async fn get_credentials() -> crate::Result<Option<ModrinthCredentials>> {
     let state = crate::State::get().await?;
     let current =

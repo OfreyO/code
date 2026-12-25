@@ -1365,7 +1365,11 @@ fn file_metadata_from_entry_or_cache(
 }
 
 fn is_imported_modpack_scope(link: &InstanceLink) -> bool {
-    matches!(link, InstanceLink::ImportedModpack { .. })
+    matches!(
+        link,
+        InstanceLink::ImportedModpack { .. }
+            | InstanceLink::CurseForgeModpack { .. }
+    )
 }
 
 async fn linked_modpack_ids_for_instance(
@@ -1388,11 +1392,6 @@ fn linked_modpack_ids(link: &InstanceLink) -> Option<(String, String)> {
             content_version_id,
             ..
         } => Some((content_project_id.clone(), content_version_id.clone())),
-        InstanceLink::ImportedModpack {
-            project_id: Some(project_id),
-            version_id: Some(version_id),
-            ..
-        } => Some((project_id.clone(), version_id.clone())),
         InstanceLink::SharedInstance {
             modpack_project_id: Some(project_id),
             modpack_version_id: Some(version_id),

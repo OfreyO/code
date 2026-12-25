@@ -110,7 +110,7 @@ async fn sign_in<R: Runtime>(
                 .context("error parsing auth redirect URL")?,
         ),
     )
-    .title("Sign into Modrinth")
+    .title("Sign into Minecraft")
     .always_on_top(true)
     .min_inner_size(500.0, 500.0)
     .inner_size(1000.0, 700.0)
@@ -126,17 +126,11 @@ async fn sign_in<R: Runtime>(
             return Ok(SignInOutcome::Cancelled);
         }
 
-        if window
-            .url()?
-            .as_str()
-            .starts_with("https://login.live.com/oauth20_desktop.srf")
-            && let Some((_, code)) =
-                window.url()?.query_pairs().find(|x| x.0 == "code")
-        {
+        let url = window.url()?;
+        if let Some(code) = microsoft_callback_code(&url, &flow.oauth_state) {
             window.close()?;
             let previous_users = minecraft_auth::users().await?;
-            let credentials =
-                minecraft_auth::finish_login(&code.clone(), flow).await?;
+            let credentials = minecraft_auth::finish_login(&code, flow).await?;
 
             let is_new_account = !previous_users.iter().any(|user| {
                 user.offline_profile.id == credentials.offline_profile.id
@@ -178,4 +172,56 @@ pub async fn set_default_user(user: uuid::Uuid) -> Result<()> {
 #[tauri::command]
 pub async fn get_users() -> Result<Vec<Credentials>> {
     Ok(minecraft_auth::users().await?)
+}
+
+fn microsoft_callback_code(url: &url::Url, state: &str) -> Option<String> {
+    if url.scheme() != "https"
+        || url.host_str() != Some("login.live.com")
+        || url.port().is_some()
+        || url.path() != "/oauth20_desktop.srf"
+        || state.is_empty()
+    {
+        return None;
+    }
+    let mut code = None;
+    let mut valid_state = false;
+    for (key, value) in url.query_pairs() {
+        match key.as_ref() {
+            "state" if !valid_state && value == state => valid_state = true,
+            "code" if code.is_none() && !value.is_empty() => {
+                code = Some(value.into_owned())
+            }
+            "error" | "state" | "code" => return None,
+            _ => {}
+        }
+    }
+    code.filter(|_| valid_state)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::microsoft_callback_code;
+
+    #[test]
+    fn microsoft_callback_requires_matching_state_and_exact_redirect() {
+        let parse = |suffix: &str| {
+            microsoft_callback_code(
+                &url::Url::parse(&format!(
+                    "https://login.live.com/oauth20_desktop.srf{suffix}"
+                ))
+                .unwrap(),
+                "expected",
+            )
+        };
+        assert_eq!(parse("?state=expected&code=ok").as_deref(), Some("ok"));
+        for suffix in [
+            "?code=x",
+            "?state=other&code=x",
+            "/extra?state=expected&code=x",
+            "?state=expected&code=x&code=y",
+            "?state=expected&code=x&state=other",
+        ] {
+            assert_eq!(parse(suffix), None);
+        }
+    }
 }

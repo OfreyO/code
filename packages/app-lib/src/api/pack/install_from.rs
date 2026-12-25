@@ -619,9 +619,10 @@ pub async fn set_instance_information(
         Some(InstanceLink::ModrinthHosting { .. }) => {
             Some(ContentSourceKind::ModrinthHosting)
         }
-        Some(InstanceLink::ImportedModpack { .. }) => {
-            Some(ContentSourceKind::ImportedModpack)
-        }
+        Some(
+            InstanceLink::ImportedModpack { .. }
+            | InstanceLink::CurseForgeModpack { .. },
+        ) => Some(ContentSourceKind::ImportedModpack),
         Some(InstanceLink::SharedInstance { .. }) => {
             Some(ContentSourceKind::SharedInstance)
         }

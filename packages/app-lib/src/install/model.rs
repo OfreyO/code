@@ -230,6 +230,10 @@ pub enum InstallRequest {
         instance_id: String,
         updates: Vec<ContentUpdateSelection>,
     },
+    CurseForgeModpack {
+        mod_id: u64,
+        file_id: u64,
+    },
 }
 
 #[derive(Serialize, Deserialize, Clone, Debug)]
@@ -365,7 +369,8 @@ impl InstallRequest {
     pub fn kind(&self) -> InstallJobKind {
         match self {
             Self::CreateInstance { .. } => InstallJobKind::CreateInstance,
-            Self::CreateModpackInstance { .. } => {
+            Self::CreateModpackInstance { .. }
+            | Self::CurseForgeModpack { .. } => {
                 InstallJobKind::CreateModpackInstance
             }
             Self::CreateSharedInstance { .. } => {

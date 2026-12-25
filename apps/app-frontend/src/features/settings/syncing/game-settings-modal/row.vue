@@ -48,6 +48,7 @@ const props = withDefaults(
 		showSyncToggle?: boolean
 	}>(),
 	{
+		localeLabel: undefined,
 		keybindConflicts: () => [],
 		disabled: false,
 		showSyncToggle: true,

@@ -31,6 +31,7 @@ import {
 	getTargetInstallPreferences,
 	injectNotificationManager,
 	isServerContentEnvironmentProjectType,
+	NavTabs,
 	parseServerContentEnvironment,
 	preferencesDiffer,
 	provideBrowseManager,
@@ -50,6 +51,7 @@ import { useRoute, useRouter } from 'vue-router'
 
 import { useAppEvent } from '@/composables/use-app-event'
 import { useAppSettings } from '@/composables/use-app-settings.ts'
+import CurseForgeBrowse from '@/features/curseforge/curseforge-browse.vue'
 import { get_project, get_search_results_v3, get_version_many } from '@/helpers/cache.js'
 import {
 	get_installed_project_ids as getInstalledProjectIds,
@@ -65,6 +67,7 @@ import {
 	instanceKeys,
 	instanceLinkedProjectQueryOptions,
 } from '@/pages/instance/query-options'
+import type { CurseForgeContentType } from '@/platform/app-lib/curseforge/types'
 import { injectContentInstall } from '@/providers/content-install'
 import { injectServerInstall } from '@/providers/server-install'
 import { type BreadcrumbDefinition, injectBreadcrumbManager } from '@/shared/breadcrumbs'
@@ -101,6 +104,16 @@ const breadcrumbMessages = defineMessages({
 	discoverServers: {
 		id: 'app.browse.discover-servers',
 		defaultMessage: 'Discover servers',
+	},
+})
+const sourceMessages = defineMessages({
+	modrinth: {
+		id: 'app.browse.source.modrinth',
+		defaultMessage: 'Modrinth',
+	},
+	curseforge: {
+		id: 'app.browse.source.curseforge',
+		defaultMessage: 'CurseForge',
 	},
 })
 const breadcrumbLabel = computed(() => {
@@ -671,7 +684,39 @@ const messages = defineMessages({
 	},
 })
 
-const projectType = ref<ProjectType>(route.params.projectType as ProjectType)
+const projectType = computed<ProjectType>(() => route.params.projectType as ProjectType)
+const CURSEFORGE_PROJECT_TYPES: Partial<Record<ProjectType, CurseForgeContentType>> = {
+	mod: 'mod',
+	modpack: 'modpack',
+	resourcepack: 'resourcepack',
+	datapack: 'datapack',
+	shader: 'shaderpack',
+}
+const curseForgeProjectType = computed(() => CURSEFORGE_PROJECT_TYPES[projectType.value] ?? null)
+const browseSource = ref<'modrinth' | 'curseforge'>('modrinth')
+const browseSourceLinks = computed(() => [
+	{ href: 'modrinth', label: formatMessage(sourceMessages.modrinth) },
+	{ href: 'curseforge', label: formatMessage(sourceMessages.curseforge) },
+])
+const isCurseForgeSource = computed(
+	() => curseForgeProjectType.value !== null && browseSource.value === 'curseforge',
+)
+const browseSourceActiveIndex = computed(() => (isCurseForgeSource.value ? 1 : 0))
+
+function selectBrowseSource(index: number) {
+	if (index === 1) {
+		browseSource.value = 'curseforge'
+		if (!curseForgeProjectType.value && projectType.value !== 'mod') {
+			void router.replace({ path: '/browse/mod', query: { ...route.query } })
+		}
+	} else {
+		browseSource.value = 'modrinth'
+	}
+}
+
+watch(projectType, (type) => {
+	if (!CURSEFORGE_PROJECT_TYPES[type]) browseSource.value = 'modrinth'
+})
 
 function resetInstanceContext() {
 	debugLog('instance context removed, resetting')
@@ -696,10 +741,8 @@ watch(
 			if (!['modpack', 'mod', 'plugin', 'datapack'].includes(newType)) return
 		}
 
-		if (!newType || newType === projectType.value) return
-
-		debugLog('projectType route param changed', { from: projectType.value, to: newType })
-		projectType.value = newType
+		if (!newType) return
+		debugLog('projectType route param changed', { to: newType })
 	},
 )
 
@@ -1279,7 +1322,7 @@ const lockedFilterMessages = computed(() => ({
 const searchState = useBrowseSearch({
 	projectType,
 	tags,
-	active: browseRouteActive,
+	active: computed(() => browseRouteActive.value && !isCurseForgeSource.value),
 	providedFilters: combinedProvidedFilters,
 	environmentOverride: serverEnvironmentOverride,
 	search,
@@ -1426,7 +1469,7 @@ provideBrowseManager({
 		query: getProjectBrowseQuery(),
 	}),
 	selectableProjectTypes,
-	showProjectTypeTabs: computed(() => true),
+	showProjectTypeTabs: computed(() => false),
 	variant: 'app',
 	getCardActions,
 	installContext,
@@ -1489,7 +1532,30 @@ provideBrowseManager({
 
 <template>
 	<div class="flex flex-col gap-2 p-6">
-		<BrowsePageLayout>
+		<div
+			v-if="browseRouteActive"
+			class="flex flex-col gap-2"
+			:class="installContext ? 'mb-4' : 'mb-2'"
+		>
+			<div class="flex">
+				<NavTabs
+					mode="local"
+					:links="browseSourceLinks"
+					:active-index="browseSourceActiveIndex"
+					@tab-click="selectBrowseSource"
+				/>
+			</div>
+			<NavTabs :links="selectableProjectTypes" :replace="true" />
+		</div>
+		<CurseForgeBrowse
+			v-if="curseForgeProjectType"
+			:project-type="curseForgeProjectType"
+			:add-to-instance-label="formatMessage(messages.addToAnInstance)"
+			:game-versions="tags.gameVersions"
+			:instance="instance"
+			:active="isCurseForgeSource && browseRouteActive"
+		/>
+		<BrowsePageLayout v-if="!isCurseForgeSource">
 			<template #after>
 				<ContextMenu ref="contextMenuRef" :label="formatMessage(messages.projectActionsLabel)">
 					<template #open_link="{ option }">
@@ -1511,7 +1577,7 @@ provideBrowseManager({
 			@browse-modpacks="() => {}"
 			@create="handleServerModpackFlowCreate"
 		/>
-		<Teleport v-if="browseRouteActive" to="#sidebar-teleport-target">
+		<Teleport v-if="browseRouteActive && !isCurseForgeSource" to="#sidebar-teleport-target">
 			<BrowseSidebar />
 		</Teleport>
 	</div>

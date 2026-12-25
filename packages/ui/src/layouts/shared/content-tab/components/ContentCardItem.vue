@@ -340,6 +340,7 @@ const installTooltip = computed(() => {
 						</template>
 						<AutoLink
 							v-else-if="owner"
+							:title="owner.name"
 							:target="
 								typeof owner.link === 'string' && owner.link.startsWith('http')
 									? '_blank'
@@ -386,7 +387,10 @@ const installTooltip = computed(() => {
 								class="min-w-0 text-sm leading-5 text-secondary !decoration-secondary"
 								:class="[
 									tableLayout ? { hidden: separateVersion } : '@[800px]:hidden',
-									{ 'hover:underline': versionLink },
+									{
+										'hover:underline': versionLink,
+										'shrink-0 max-w-[50%]': version.version_number.length <= 12,
+									},
 								]"
 							>
 								<span

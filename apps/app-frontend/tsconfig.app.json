@@ -16,7 +16,7 @@
 
 		"strict": true,
 
-		"types": ["vite/client"],
+		"types": ["vite/client", "vite-svg-loader"],
 
 		"paths": {
 			"@modrinth/api-client": ["../../packages/api-client/src/index.ts"],

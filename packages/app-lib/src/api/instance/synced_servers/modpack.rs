@@ -252,6 +252,7 @@ pub(super) fn is_modpack_link(link: &InstanceLink) -> bool {
         link,
         InstanceLink::ModrinthModpack { .. }
             | InstanceLink::ImportedModpack { .. }
+            | InstanceLink::CurseForgeModpack { .. }
             | InstanceLink::SharedInstance { .. }
     )
 }
@@ -262,10 +263,6 @@ fn modpack_version_id(link: &InstanceLink) -> Option<&str> {
         InstanceLink::ServerProjectModpack {
             content_version_id, ..
         } => Some(content_version_id),
-        InstanceLink::ImportedModpack {
-            version_id: Some(version_id),
-            ..
-        } => Some(version_id),
         InstanceLink::SharedInstance {
             modpack_version_id: Some(version_id),
             ..

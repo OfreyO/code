@@ -965,12 +965,9 @@ fn link_project_and_version(
             content_version_id,
             ..
         } => (Some(server_project_id), Some(content_version_id)),
-        InstanceLink::ImportedModpack {
-            project_id,
-            version_id,
-            ..
-        } => (project_id.as_ref(), version_id.as_ref()),
         InstanceLink::Unmanaged
+        | InstanceLink::ImportedModpack { .. }
+        | InstanceLink::CurseForgeModpack { .. }
         | InstanceLink::ModrinthHosting { .. }
         | InstanceLink::SharedInstance { .. } => (None, None),
     }

@@ -131,21 +131,6 @@
   "app.action-bar.view-logs": {
     "message": "Ver registros"
   },
-  "app.ads-consent.accept": {
-    "message": "Aceptar todas"
-  },
-  "app.ads-consent.body": {
-    "message": "Los anuncios hacen posible a Modrinth y financian los pagos a los creadores. Nuestros socios pueden guardar o acceder a cookies en la aplicación para personalizar anuncios y medir su rendimiento."
-  },
-  "app.ads-consent.manage": {
-    "message": "Gestionar preferencias"
-  },
-  "app.ads-consent.reject": {
-    "message": "Rechazar todas"
-  },
-  "app.ads-consent.title": {
-    "message": "Tu privacidad y cómo los anuncios apoyan a Modrinth"
-  },
   "app.appearance-settings.compact-mode.description": {
     "message": "Muestra las instancias de la biblioteca en un diseño compacto de filas."
   },
@@ -165,7 +150,7 @@
     "message": "Ocultar etiqueta de nombre"
   },
   "app.appearance-settings.minimize-launcher.description": {
-    "message": "Minimiza la app de Modrinth al iniciar Minecraft."
+    "message": "Minimiza la app de Curserinth al iniciar Minecraft."
   },
   "app.appearance-settings.minimize-launcher.title": {
     "message": "Minimizar app"
@@ -222,7 +207,7 @@
     "message": "Instancias ocultas"
   },
   "app.behavior-settings.refocus-on-game-close.description": {
-    "message": "Pasar la App de Modrinth al primer plano cuando cierres Minecraft."
+    "message": "Pasar la App de Curserinth al primer plano cuando cierres Minecraft."
   },
   "app.behavior-settings.refocus-on-game-close.title": {
     "message": "Reenfocar app cuando se cierra Minecraft"
@@ -534,7 +519,7 @@
     "message": "Continuar"
   },
   "app.hosting.update-required.description": {
-    "message": "Necesitas actualizar para usar Modrinth Hosting a través de la aplicación de Modrinth"
+    "message": "Necesitas actualizar para usar Modrinth Hosting a través de la aplicación de Curserinth"
   },
   "app.hosting.update-required.download": {
     "message": "Descarga para actualizar"
@@ -543,7 +528,7 @@
     "message": "Modrinth Both emocionado"
   },
   "app.hosting.update-required.title": {
-    "message": "Se requiere actualizar la aplicación de Modrinth"
+    "message": "Se requiere actualizar la aplicación de Curserinth"
   },
   "app.install.phase.downloading_content": {
     "message": "Descargando contenido"
@@ -642,7 +627,7 @@
     "message": "Tus cambios todavía no se han compartido"
   },
   "app.instance.admonitions.shared-instance.owner-update-body": {
-    "message": "Ha enviado una actualización desde otra instalación Modrinth. Descargue los últimos cambios para continuar gestionándola desde aquí."
+    "message": "Ha enviado una actualización desde otra instalación Curserinth. Descargue los últimos cambios para continuar gestionándola desde aquí."
   },
   "app.instance.admonitions.shared-instance.owner-update-button": {
     "message": "Descargue actualización"
@@ -1416,7 +1401,7 @@
     "message": "Despublicar y abandonar {count} instancias compartidas"
   },
   "app.library.unpublish-shared-instance.modal.admonition-body": {
-    "message": "{count, plural, one {Esto elimina la instancia compartida de los servidores de Modrinth. Gente que la usaba en la App de Modrinth dejará de recibir actualizaciones, y será eliminada de su biblioteca.} other {Esto elimina las instancias compartidas de los servidores de Modrinth. Gente que las usaba en la App de Modrinth dejará de recibir actualizaciones, y serán eliminadas de su biblioteca.}}"
+    "message": "{count, plural, one {Esto elimina la instancia compartida de los servidores de Modrinth. Gente que la usaba en la App de Curserinth dejará de recibir actualizaciones, y será eliminada de su biblioteca.} other {Esto elimina las instancias compartidas de los servidores de Modrinth. Gente que las usaba en la App de Curserinth dejará de recibir actualizaciones, y serán eliminadas de su biblioteca.}}"
   },
   "app.library.unpublish-shared-instance.modal.admonition-header": {
     "message": "{count, plural, one {Despublicar instancia compartida} other {Despublicar # instancias compartidas}}"
@@ -1533,7 +1518,7 @@
     "message": "Cargado desde otra instalación"
   },
   "app.modal.update-to-play.owner-description": {
-    "message": "Estos cambios fueron cargados desde otra instalación de la App de Modrinth. Se reemplazarán los cambios sin cargar del contenido compartido de esta instalación."
+    "message": "Estos cambios fueron cargados desde otra instalación de la App de Curserinth. Se reemplazarán los cambios sin cargar del contenido compartido de esta instalación."
   },
   "app.modal.update-to-play.owner-header": {
     "message": "Actualización disponible"
@@ -1800,7 +1785,7 @@
     "message": "Exportar a ZIP"
   },
   "app.screenshots.selection.global-export-filename": {
-    "message": "Screenshots de Modrinth.zip"
+    "message": "Screenshots de Curserinth.zip"
   },
   "app.screenshots.selection.instance-export-filename": {
     "message": "Screenshots de {instance}.zip"
@@ -1845,7 +1830,7 @@
     "message": "Comparte servidor con amigos"
   },
   "app.settings.app-version": {
-    "message": "App de Modrinth {version}"
+    "message": "App de Curserinth {version}"
   },
   "app.settings.default-instance-options.environment-variables.description": {
     "message": "Variables de entorno puestas al iniciar una instancia."
@@ -2112,7 +2097,7 @@
     "message": "Algunas de tus instancias no pueden usar esta configuración"
   },
   "app.settings.game-options.compatibility.reason.launcher-controlled": {
-    "message": "Este ajuste es administrado por los ajustes de lanzamiento de Modrinth."
+    "message": "Este ajuste es administrado por los ajustes de lanzamiento de Curserinth."
   },
   "app.settings.game-options.custom-value.placeholder": {
     "message": "Introducir un valor"
@@ -2954,11 +2939,8 @@
   "app.settings.operating-system.macos": {
     "message": "macOS"
   },
-  "app.settings.privacy.ads-consent.intro": {
-    "message": "Los anuncios hacen posible a Modrinth y financian los pagos a los creadores. Nuestros socios pueden guardar o acceder a cookies en la aplicación para personalizar anuncios y medir su rendimiento. Puedes rechazar esto o administrar tus preferencias abajo."
-  },
   "app.settings.privacy.discord-rich-presence.description": {
-    "message": "Mostrar la aplicación de Modrinth como tu actividad actual en Discord. Esto no afecta a cualquier Rich Presence añadida a instancias con mods. Necesita reiniciar la app."
+    "message": "Mostrar la aplicación de Curserinth como tu actividad actual en Discord. Esto no afecta a cualquier Rich Presence añadida a instancias con mods. Necesita reiniciar la app."
   },
   "app.settings.privacy.discord-rich-presence.title": {
     "message": "Discord Rich Presence"
@@ -2970,7 +2952,7 @@
     "message": "Habilitar telemetría"
   },
   "app.settings.privacy.telemetry.installation-id.description": {
-    "message": "El ID de instalación es un identificador generado aleatoriamente para esta copia de la aplicación Modrinth. No está vinculado a tu nombre, correo electrónico o cuenta."
+    "message": "El ID de instalación es un identificador generado aleatoriamente para esta copia de la aplicación Curserinth. No está vinculado a tu nombre, correo electrónico o cuenta."
   },
   "app.settings.privacy.telemetry.installation-id.title": {
     "message": "ID de instalación"
@@ -3018,10 +3000,10 @@
     "message": "Cambiar a predeterminado"
   },
   "app.settings.resource-management.app-directory.description": {
-    "message": "Donde la App de Modrinth almacena instancias y otros archivos."
+    "message": "Donde la App de Curserinth almacena instancias y otros archivos."
   },
   "app.settings.resource-management.app-directory.modal.admonition-body": {
-    "message": "No podrá usar la App de Modrinth mientras trasladamos sus datos. Esto tardará un tiempo."
+    "message": "No podrá usar la App de Curserinth mientras trasladamos sus datos. Esto tardará un tiempo."
   },
   "app.settings.resource-management.app-directory.modal.admonition-header": {
     "message": "Todos sus archivos serán movidos"
@@ -3084,7 +3066,7 @@
     "message": "Error al copiar ruta"
   },
   "app.settings.resource-management.app-directory.pending": {
-    "message": "El directorio de su app será movido a {path} la próxima vez que Modrinth se abra."
+    "message": "El directorio de su app será movido a {path} la próxima vez que Curserinth se abra."
   },
   "app.settings.resource-management.app-directory.title": {
     "message": "Directorio de la aplicación"
@@ -3339,7 +3321,7 @@
     "message": "Estos ajustes han cambiado en otro lugar"
   },
   "app.settings.synced-options.game-settings.custom-empty": {
-    "message": "Los ajustes añadidos por mods aparecerán aquí después de que Modrinth los encuentre en una de tus instancias."
+    "message": "Los ajustes añadidos por mods aparecerán aquí después de que Curserinth los encuentre en una de tus instancias."
   },
   "app.settings.synced-options.game-settings.description": {
     "message": "Usa las mismas opciones de juego en tus instancias."
@@ -3508,24 +3490,6 @@
   },
   "app.settings.troubleshooting.clear-cache.confirm.title": {
     "message": "¿Eliminar la caché?"
-  },
-  "app.settings.troubleshooting.report-ad.copied": {
-    "message": "Copiado"
-  },
-  "app.settings.troubleshooting.report-ad.copy": {
-    "message": "Copiar detalles del anuncio"
-  },
-  "app.settings.troubleshooting.report-ad.description": {
-    "message": "¿Has detectado un anuncio inapropiado u ofensivo? Copia sus detalles mientras se muestran, y envíalos al <support>soporte de Modrinth</support>. Lo revisaremos y lo eliminaremos."
-  },
-  "app.settings.troubleshooting.report-ad.no-ad.text": {
-    "message": "Espere a que se cargue el anuncio y vuelva a intentarlo."
-  },
-  "app.settings.troubleshooting.report-ad.no-ad.title": {
-    "message": "No se encontró el anuncio"
-  },
-  "app.settings.troubleshooting.report-ad.title": {
-    "message": "Reportar un anuncio"
   },
   "app.shared-instance-publish.preparing": {
     "message": "Preparando actualización..."
@@ -3726,10 +3690,10 @@
     "message": "Moviendo el directorio de su app..."
   },
   "app.survey.body": {
-    "message": "¿Te importaría responder unas cuantas preguntas sobre tu experiencia con la aplicación de Modrinth?"
+    "message": "¿Te importaría responder unas cuantas preguntas sobre tu experiencia con la aplicación de Curserinth?"
   },
   "app.survey.footer": {
-    "message": "¡Tus comentarios llegarán directamente al equipo de Modrinth, y los ayudará a hacer mejores actualizaciones!"
+    "message": "¡Tus comentarios llegarán directamente al equipo de Curserinth, y los ayudará a hacer mejores actualizaciones!"
   },
   "app.survey.no-thanks": {
     "message": "No, gracias"
@@ -3738,7 +3702,7 @@
     "message": "Aceptar encuesta"
   },
   "app.survey.title": {
-    "message": "¡Hola, usuario de Modrinth!"
+    "message": "¡Hola, usuario de Curserinth!"
   },
   "app.sync-instances-update.choose-source.data-packs": {
     "message": "Elija desde qué instancia copiar tus ajustes del juego guardados. Estos ajustes solo son usados para la sincronización inicial, y puedes editarlos desde cualquier instancia después."
@@ -3825,13 +3789,13 @@
     "message": "Paquetes de recursos sincronizados"
   },
   "app.update-popup.body.download-complete": {
-    "message": "La descarga de la Modrinth App v{version} ha finalizado. Actualiza ahora o automáticamente al cerrar la Modrinth App."
+    "message": "La descarga de la Curserinth App v{version} ha finalizado. Actualiza ahora o automáticamente al cerrar la Curserinth App."
   },
   "app.update-popup.body.linux": {
-    "message": "La Modrinth App v{version} está disponible. ¡Usa tu gestor de paquetes para actualizarla y tener las últimas funciones y corrección de errores!"
+    "message": "La Curserinth App v{version} está disponible. ¡Usa tu gestor de paquetes para actualizarla y tener las últimas funciones y corrección de errores!"
   },
   "app.update-popup.body.metered": {
-    "message": "¡La Modrinth App v{version} ya está disponible! Al estar usando una red de datos límitada, no la hemos descargado automáticamente."
+    "message": "¡La Curserinth App v{version} ya está disponible! Al estar usando una red de datos límitada, no la hemos descargado automáticamente."
   },
   "app.update-popup.changelog": {
     "message": "Registro de cambios"
@@ -3882,7 +3846,7 @@
     "message": "Omitir"
   },
   "app.welcome-screen.title": {
-    "message": "Bienvenido a Modrinth"
+    "message": "Bienvenido a Curserinth"
   },
   "app.world.server-modal.placeholder-address": {
     "message": "ejemplo.modrinth.gg"
@@ -4551,7 +4515,7 @@
     "message": "Error de conexión"
   },
   "instance.shared-instance.owner-behind.text": {
-    "message": "Una nueva versión fue cargada desde otra instalación de Modrinth. Descárgela, e intente de nuevo."
+    "message": "Una nueva versión fue cargada desde otra instalación de Curserinth. Descárgela, e intente de nuevo."
   },
   "instance.shared-instance.owner-behind.title": {
     "message": "No se pudo actualizar"

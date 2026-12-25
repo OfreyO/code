@@ -100,6 +100,16 @@ export type InstanceLink = InstanceLinkIdentity &
 				filename?: string | null
 		  }
 		| {
+				type: 'curseforge_modpack'
+				mod_id: number
+				file_id: number
+				project_id?: never
+				version_id?: never
+				name?: string | null
+				version_number?: string | null
+				filename?: string | null
+		  }
+		| {
 				type: 'modrinth_hosting'
 				server_id: string
 				instance_ids: string[]

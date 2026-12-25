@@ -578,3 +578,18 @@ pub fn format_bytes(bytes: u64) -> String {
         format!("{value:.1} {unit}")
     }
 }
+
+/// On Unix only the owner needs write access. Windows uses a read-only attribute.
+pub(crate) fn enable_owner_write(permissions: &mut std::fs::Permissions) {
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        permissions.set_mode(permissions.mode() | 0o200);
+    }
+    #[cfg(not(unix))]
+    #[allow(
+        clippy::permissions_set_readonly_false,
+        reason = "non-Unix read-only attribute"
+    )]
+    permissions.set_readonly(false);
+}

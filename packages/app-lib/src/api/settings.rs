@@ -54,11 +54,16 @@ pub async fn get() -> crate::Result<Settings> {
 }
 
 /// Sets entire settings
-#[tracing::instrument]
+#[tracing::instrument(skip(settings))]
 pub async fn set(settings: Settings) -> crate::Result<()> {
     let state = State::get().await?;
     let _guard = state.synced_options.lock().await;
     let current_settings = Settings::get(&state.pool).await?;
+    if settings.custom_dir != current_settings.custom_dir
+        && let Some(path) = &settings.custom_dir
+    {
+        crate::state::DirectoryInfo::ensure_separate_directory(path.as_ref())?;
+    }
     let game_options_sync_enabled =
         crate::state::game_options_sync_is_enabled(&state.pool).await?;
     let current_fullscreen = if game_options_sync_enabled {
@@ -80,21 +85,6 @@ pub async fn set(settings: Settings) -> crate::Result<()> {
             false
         };
     settings.update(&state.pool).await?;
-
-    if !settings.telemetry {
-        if let Some(analytics) = &state.analytics {
-            analytics.opt_out();
-        }
-        crate::state::app_analytics::sync_installation_id(&state.pool, false)
-            .await?;
-    } else if !current_settings.telemetry
-        && let Some(installation_id) =
-            crate::state::app_analytics::sync_installation_id(&state.pool, true)
-                .await?
-        && let Some(analytics) = &state.analytics
-    {
-        analytics.opt_in(installation_id);
-    }
 
     if shared_fullscreen_changed {
         let result =

@@ -359,7 +359,7 @@ fn replace_file_copy(
             .open(destination)?;
         let permissions = file.metadata()?.permissions();
         let mut writable = permissions.clone();
-        writable.set_readonly(false);
+        crate::util::io::enable_owner_write(&mut writable);
         file.set_permissions(writable)?;
         (file, permissions)
     };

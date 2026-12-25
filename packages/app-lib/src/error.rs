@@ -389,6 +389,10 @@ pub fn error_code(error: &Error) -> &'static str {
         }
     } else if permission_denied {
         "permission_denied"
+    } else if let Some(error) =
+        error.downcast_ref::<crate::api::curseforge::CurseForgeError>()
+    {
+        error.code()
     } else if let Some(kind) = error.downcast_ref::<ErrorKind>() {
         kind.code()
     } else if let Some(error) =

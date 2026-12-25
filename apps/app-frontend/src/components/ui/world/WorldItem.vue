@@ -38,8 +38,8 @@ import {
 	useRelativeTime,
 	useVIntl,
 } from '@modrinth/ui'
+import { vSafeInline } from '@modrinth/ui/src/utils/safe-inline-content'
 import { getPingLevel } from '@modrinth/utils/utils'
-import { autoToHTML } from '@sfirew/minecraft-motd-parser'
 import dayjs from 'dayjs'
 import type { Component } from 'vue'
 import { computed, useTemplateRef } from 'vue'
@@ -286,12 +286,9 @@ const messages = defineMessages({
 })
 
 const incompatibleVersionTooltip = computed(() => ({
-	content: `<span class="font-minecraft font-normal leading-5">${autoToHTML(
-		formatMessage(messages.incompatibleVersion, {
-			version: props.serverStatus?.version?.name ?? '',
-		}),
-	)}</span>`,
-	html: true,
+	content: formatMessage(messages.incompatibleVersion, {
+		version: props.serverStatus?.version?.name ?? '',
+	}),
 }))
 
 const cardOptions = useTemplateRef('cardOptions')
@@ -619,8 +616,8 @@ function openContextMenu(event: MouseEvent) {
 						</template>
 						<div
 							v-else-if="renderedMotd"
+							v-safe-inline="renderedMotd"
 							class="motd-renderer font-normal font-minecraft line-clamp-2 text-secondary leading-5"
-							v-html="renderedMotd"
 						/>
 						<div v-else-if="!serverStatus" class="font-normal font-minecraft text-red leading-5">
 							{{ formatMessage(messages.cantConnect) }}

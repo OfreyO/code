@@ -63,7 +63,7 @@ pub enum MinecraftAuthenticationError {
         source: serde_json::Error,
     },
     #[error(
-        "Failed to deserialize response to JSON during step {step:?}: {source}. Status Code: {status_code} Body: {raw}"
+        "Failed to deserialize response to JSON during step {step:?}: {source}. Status Code: {status_code}"
     )]
     DeserializeResponse {
         step: MinecraftAuthStep,
@@ -265,24 +265,27 @@ impl MinecraftAuthenticationError {
 
 #[derive(Serialize, Deserialize, Debug)]
 pub struct MinecraftLoginFlow {
+    pub oauth_state: String,
     pub verifier: String,
     pub challenge: String,
     pub session_id: String,
     pub auth_request_uri: String,
 }
 
-#[tracing::instrument]
+#[tracing::instrument(skip_all)]
 pub async fn login_begin(
     exec: impl sqlx::Executor<'_, Database = sqlx::Sqlite> + Copy,
 ) -> crate::Result<MinecraftLoginFlow> {
     let (pair, current_date) =
         DeviceTokenPair::refresh_and_get_device_token(Utc::now(), exec).await?;
 
+    let oauth_state = generate_oauth_challenge();
     let verifier = generate_oauth_challenge();
     let result = sha2::Sha256::digest(&verifier);
     let challenge = BASE64_URL_SAFE_NO_PAD.encode(result);
 
     match sisu_authenticate(
+        &oauth_state,
         &pair.token.token,
         &challenge,
         &pair.key,
@@ -292,6 +295,7 @@ pub async fn login_begin(
     {
         Ok((session_id, redirect_uri)) => {
             return Ok(MinecraftLoginFlow {
+                oauth_state,
                 verifier,
                 challenge,
                 session_id,
@@ -302,7 +306,7 @@ pub async fn login_begin(
     }
 }
 
-#[tracing::instrument]
+#[tracing::instrument(skip_all)]
 pub async fn login_finish(
     code: &str,
     flow: MinecraftLoginFlow,
@@ -555,7 +559,7 @@ impl Credentials {
     }
 
     /// Returns online profile data when the cached copy is still recent enough.
-    #[tracing::instrument(skip(self))]
+    #[tracing::instrument(skip_all)]
     pub async fn online_profile(&self) -> Option<Arc<MinecraftProfile>> {
         self.online_profile_with_cache_intent(
             OnlineProfileCacheIntent::NormalRead,
@@ -567,7 +571,7 @@ impl Credentials {
     ///
     /// Reuses a profile read from the last few seconds so opening the skins page
     /// does not send several identical Mojang requests.
-    #[tracing::instrument(skip(self))]
+    #[tracing::instrument(skip_all)]
     pub async fn online_profile_fresh(&self) -> Option<Arc<MinecraftProfile>> {
         self.online_profile_with_cache_intent(
             OnlineProfileCacheIntent::LiveStateRead,
@@ -576,7 +580,7 @@ impl Credentials {
     }
 
     /// Fetches the online profile from Mojang after a skin or cape change.
-    #[tracing::instrument(skip(self))]
+    #[tracing::instrument(skip_all)]
     pub async fn refresh_online_profile(
         &self,
     ) -> Option<Arc<MinecraftProfile>> {
@@ -703,7 +707,7 @@ impl Credentials {
     /// Like [`get_active`](Self::get_active), but enforces credentials to be
     /// successfully refreshed unless the failure is transient, such as the
     /// network being unreachable or Mojang rate limiting the refresh.
-    #[tracing::instrument]
+    #[tracing::instrument(skip_all)]
     pub async fn get_default_credential(
         exec: impl sqlx::Executor<'_, Database = sqlx::Sqlite> + Copy,
     ) -> crate::Result<Option<Credentials>> {
@@ -932,7 +936,7 @@ pub struct DeviceTokenPair {
 }
 
 impl DeviceTokenPair {
-    #[tracing::instrument(skip(exec))]
+    #[tracing::instrument(skip_all)]
     async fn refresh_and_get_device_token(
         current_date: DateTime<Utc>,
         exec: impl sqlx::Executor<'_, Database = sqlx::Sqlite> + Copy,
@@ -1074,7 +1078,7 @@ pub struct DeviceToken {
     pub display_claims: HashMap<String, serde_json::Value>,
 }
 
-#[tracing::instrument(skip(key))]
+#[tracing::instrument(skip_all)]
 pub async fn device_token(
     key: &DeviceTokenKey,
     current_date: DateTime<Utc>,
@@ -1120,8 +1124,9 @@ struct RedirectUri {
     pub msa_oauth_redirect: String,
 }
 
-#[tracing::instrument(skip(key))]
+#[tracing::instrument(skip_all)]
 async fn sisu_authenticate(
+    oauth_state: &str,
     token: &str,
     challenge: &str,
     key: &DeviceTokenKey,
@@ -1141,7 +1146,7 @@ async fn sisu_authenticate(
           "Query": {
             "code_challenge": challenge,
             "code_challenge_method": "S256",
-            "state": generate_oauth_challenge(),
+            "state": oauth_state,
             "prompt": "select_account"
           },
           "RedirectUri": AUTH_REPLY_URL,
@@ -1182,7 +1187,7 @@ struct OAuthToken {
     // pub foci: String,
 }
 
-#[tracing::instrument]
+#[tracing::instrument(skip_all)]
 async fn oauth_token(
     code: &str,
     verifier: &str,
@@ -1232,7 +1237,7 @@ async fn oauth_token(
     })
 }
 
-#[tracing::instrument]
+#[tracing::instrument(skip_all)]
 async fn oauth_refresh(
     refresh_token: &str,
 ) -> Result<RequestWithDate<OAuthToken>, MinecraftAuthenticationError> {
@@ -1291,7 +1296,7 @@ struct SisuAuthorize {
     // pub web_page: String,
 }
 
-#[tracing::instrument(skip(key))]
+#[tracing::instrument(skip_all)]
 async fn sisu_authorize(
     session_id: Option<&str>,
     access_token: &str,
@@ -1333,7 +1338,7 @@ async fn sisu_authorize(
     })
 }
 
-#[tracing::instrument(skip(key))]
+#[tracing::instrument(skip_all)]
 async fn xsts_authorize(
     authorize: SisuAuthorize,
     device_token: &str,
@@ -1374,7 +1379,7 @@ struct MinecraftToken {
     // pub expires_in: u64,
 }
 
-#[tracing::instrument]
+#[tracing::instrument(skip_all)]
 async fn minecraft_token(
     token: DeviceToken,
 ) -> Result<MinecraftToken, MinecraftAuthenticationError> {
@@ -1610,7 +1615,7 @@ impl Deref for MaybeOnlineMinecraftProfile<'_> {
     }
 }
 
-#[tracing::instrument(skip(token))]
+#[tracing::instrument(skip_all)]
 async fn minecraft_profile(
     token: &str,
 ) -> Result<MinecraftProfile, MinecraftAuthenticationError> {
@@ -1662,7 +1667,7 @@ async fn minecraft_profile(
 #[serde(rename_all = "camelCase")]
 struct MinecraftEntitlements {}
 
-#[tracing::instrument]
+#[tracing::instrument(skip_all)]
 async fn minecraft_entitlements(
     token: &str,
 ) -> Result<MinecraftEntitlements, MinecraftAuthenticationError> {
@@ -1695,7 +1700,7 @@ async fn minecraft_entitlements(
 }
 
 // auth utils
-#[tracing::instrument(skip(reqwest_request))]
+#[tracing::instrument(skip_all)]
 async fn auth_retry<F>(
     reqwest_request: impl Fn() -> F,
 ) -> Result<reqwest::Response, reqwest::Error>
@@ -1738,7 +1743,7 @@ pub struct DeviceTokenKey {
     pub y: String,
 }
 
-#[tracing::instrument]
+#[tracing::instrument(skip_all)]
 fn generate_key() -> Result<DeviceTokenKey, MinecraftAuthenticationError> {
     let uuid = Uuid::new_v4();
 
@@ -1769,7 +1774,7 @@ struct SignedRequestResponse<T> {
     pub body: T,
 }
 
-#[tracing::instrument(skip(key))]
+#[tracing::instrument(skip_all)]
 async fn send_signed_request<T: DeserializeOwned>(
     authorization: Option<&str>,
     url: &str,
@@ -1854,7 +1859,7 @@ async fn send_signed_request<T: DeserializeOwned>(
     })
 }
 
-#[tracing::instrument]
+#[tracing::instrument(skip_all)]
 fn get_date_header(headers: &HeaderMap) -> DateTime<Utc> {
     headers
         .get(reqwest::header::DATE)
@@ -1863,7 +1868,7 @@ fn get_date_header(headers: &HeaderMap) -> DateTime<Utc> {
         .map_or(Utc::now(), |x| x.with_timezone(&Utc))
 }
 
-#[tracing::instrument]
+#[tracing::instrument(skip_all)]
 fn generate_oauth_challenge() -> String {
     let mut rng = rand::rng();
 

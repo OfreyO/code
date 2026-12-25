@@ -131,21 +131,6 @@
   "app.action-bar.view-logs": {
     "message": "View logs"
   },
-  "app.ads-consent.accept": {
-    "message": "Accept all"
-  },
-  "app.ads-consent.body": {
-    "message": "Ads make Modrinth possible and fund creator payouts. Our partners may store or access cookies in the app to personalize ads and measure performance."
-  },
-  "app.ads-consent.manage": {
-    "message": "Manage preferences"
-  },
-  "app.ads-consent.reject": {
-    "message": "Reject all"
-  },
-  "app.ads-consent.title": {
-    "message": "Your privacy and how ads support Modrinth"
-  },
   "app.appearance-settings.compact-mode.description": {
     "message": "Display library instances in a compact row layout."
   },
@@ -165,7 +150,7 @@
     "message": "Hide nametag"
   },
   "app.appearance-settings.minimize-launcher.description": {
-    "message": "Minimize Modrinth App when Minecraft starts."
+    "message": "Minimize Curserinth when Minecraft starts."
   },
   "app.appearance-settings.minimize-launcher.title": {
     "message": "Minimize app"
@@ -222,7 +207,7 @@
     "message": "Hidden instances"
   },
   "app.behavior-settings.refocus-on-game-close.description": {
-    "message": "Bring Modrinth App to the foreground when Minecraft exits."
+    "message": "Bring Curserinth to the foreground when Minecraft exits."
   },
   "app.behavior-settings.refocus-on-game-close.title": {
     "message": "Refocus app when Minecraft closes"
@@ -302,6 +287,12 @@
   "app.browse.server.installing": {
     "message": "Installing"
   },
+  "app.browse.source.curseforge": {
+    "message": "CurseForge"
+  },
+  "app.browse.source.modrinth": {
+    "message": "Modrinth"
+  },
   "app.content-install.no-compatible-versions": {
     "message": "No available versions match {compatibilityLabel}. Select a version to install anyway. Dependencies will not be installed automatically."
   },
@@ -319,6 +310,204 @@
   },
   "app.content.sync-resource-packs-disabled": {
     "message": "Turn on resource pack syncing in app settings first."
+  },
+  "app.curseforge.catalog.all-loaders": {
+    "message": "All loaders"
+  },
+  "app.curseforge.catalog.all-versions": {
+    "message": "All versions"
+  },
+  "app.curseforge.catalog.browsing-for": {
+    "message": "Browsing for"
+  },
+  "app.curseforge.catalog.categories": {
+    "message": "Categories"
+  },
+  "app.curseforge.catalog.categories-error": {
+    "message": "Could not load categories: {message}"
+  },
+  "app.curseforge.catalog.category-search": {
+    "message": "Search categories..."
+  },
+  "app.curseforge.catalog.choose-instance": {
+    "message": "Choose an instance"
+  },
+  "app.curseforge.catalog.close": {
+    "message": "Close"
+  },
+  "app.curseforge.catalog.details-error": {
+    "message": "Could not load project details: {message}"
+  },
+  "app.curseforge.catalog.details-title": {
+    "message": "Project details"
+  },
+  "app.curseforge.catalog.downloads": {
+    "message": "{count} downloads"
+  },
+  "app.curseforge.catalog.file-unavailable": {
+    "message": "This file is unavailable for download."
+  },
+  "app.curseforge.catalog.files-description": {
+    "message": "Choose an instance and a compatible file. Required dependencies will be installed automatically."
+  },
+  "app.curseforge.catalog.files-error": {
+    "message": "Could not load versions: {message}"
+  },
+  "app.curseforge.catalog.files-title": {
+    "message": "Versions"
+  },
+  "app.curseforge.catalog.filters-title": {
+    "message": "Filters"
+  },
+  "app.curseforge.catalog.game-version": {
+    "message": "Game version"
+  },
+  "app.curseforge.catalog.game-versions-label": {
+    "message": "Game versions"
+  },
+  "app.curseforge.catalog.install": {
+    "message": "Install"
+  },
+  "app.curseforge.catalog.installed": {
+    "message": "Installed files: {count}"
+  },
+  "app.curseforge.catalog.installed-modpack": {
+    "message": "Installed modpack: {name}"
+  },
+  "app.curseforge.catalog.installing": {
+    "message": "Installing..."
+  },
+  "app.curseforge.catalog.instances-error": {
+    "message": "Could not load instances: {message}"
+  },
+  "app.curseforge.catalog.load-failed-title": {
+    "message": "Could not load CurseForge content"
+  },
+  "app.curseforge.catalog.loader": {
+    "message": "Mod loader"
+  },
+  "app.curseforge.catalog.loading-categories": {
+    "message": "Loading categories..."
+  },
+  "app.curseforge.catalog.loading-details": {
+    "message": "Loading project details..."
+  },
+  "app.curseforge.catalog.loading-files": {
+    "message": "Loading versions..."
+  },
+  "app.curseforge.catalog.loading-instances": {
+    "message": "Loading instances..."
+  },
+  "app.curseforge.catalog.loading-results": {
+    "message": "Loading CurseForge content..."
+  },
+  "app.curseforge.catalog.manual-download.description": {
+    "message": "A required file cannot be downloaded automatically because the author has disabled third-party downloads. Open the CurseForge file page to download it in your browser, then add it to the instance manually."
+  },
+  "app.curseforge.catalog.manual-download.open-file-page": {
+    "message": "Open file page"
+  },
+  "app.curseforge.catalog.manual-download.open-project-page": {
+    "message": "Open project page"
+  },
+  "app.curseforge.catalog.manual-download.title": {
+    "message": "Manual download required"
+  },
+  "app.curseforge.catalog.missing-api-key": {
+    "message": "Add a CurseForge API key in launcher settings to browse and install CurseForge content."
+  },
+  "app.curseforge.catalog.modpack-creates-instance": {
+    "message": "The selected modpack will create a new instance with its own loader and game version."
+  },
+  "app.curseforge.catalog.no-categories": {
+    "message": "No categories found."
+  },
+  "app.curseforge.catalog.no-description": {
+    "message": "No description provided."
+  },
+  "app.curseforge.catalog.no-files": {
+    "message": "No compatible versions were found."
+  },
+  "app.curseforge.catalog.no-instances": {
+    "message": "No instances found. Create an instance before installing content."
+  },
+  "app.curseforge.catalog.no-modded-instances": {
+    "message": "No instances with a supported mod loader found. Create a Fabric, Forge, Quilt, or NeoForge instance to install mods."
+  },
+  "app.curseforge.catalog.no-results-description": {
+    "message": "Try changing your search or filters."
+  },
+  "app.curseforge.catalog.no-results-title": {
+    "message": "No results found"
+  },
+  "app.curseforge.catalog.open-link-failed": {
+    "message": "Could not open the CurseForge page in the browser."
+  },
+  "app.curseforge.catalog.open-on-curseforge": {
+    "message": "Open on CurseForge"
+  },
+  "app.curseforge.catalog.open-settings": {
+    "message": "Open settings"
+  },
+  "app.curseforge.catalog.provided-by-instance": {
+    "message": "Provided by the instance"
+  },
+  "app.curseforge.catalog.release-type.alpha": {
+    "message": "Alpha"
+  },
+  "app.curseforge.catalog.release-type.beta": {
+    "message": "Beta"
+  },
+  "app.curseforge.catalog.release-type.other": {
+    "message": "Other"
+  },
+  "app.curseforge.catalog.release-type.release": {
+    "message": "Release"
+  },
+  "app.curseforge.catalog.results-count": {
+    "message": "Results: {count}"
+  },
+  "app.curseforge.catalog.retry": {
+    "message": "Retry"
+  },
+  "app.curseforge.catalog.search-placeholder": {
+    "message": "Search CurseForge..."
+  },
+  "app.curseforge.catalog.select-file": {
+    "message": "Select a version to install."
+  },
+  "app.curseforge.catalog.select-instance-first": {
+    "message": "Choose an instance before installing."
+  },
+  "app.curseforge.catalog.sort-label": {
+    "message": "Sort by"
+  },
+  "app.curseforge.catalog.sort.downloads": {
+    "message": "Total downloads"
+  },
+  "app.curseforge.catalog.sort.popularity": {
+    "message": "Popularity"
+  },
+  "app.curseforge.catalog.sort.released": {
+    "message": "Release date"
+  },
+  "app.curseforge.catalog.sort.relevance": {
+    "message": "Relevance"
+  },
+  "app.curseforge.catalog.sort.updated": {
+    "message": "Last updated"
+  },
+  "app.curseforge.catalog.target-instance": {
+    "message": "Install to instance"
+  },
+  "app.curseforge.catalog.unknown-author": {
+    "message": "Unknown author"
+  },
+  "app.curseforge.catalog.unknown-date": {
+    "message": "Unknown date"
+  },
+  "app.curseforge.catalog.unlock": {
+    "message": "Unlock"
   },
   "app.debug-export.canceling": {
     "message": "Canceling export…"
@@ -534,7 +723,7 @@
     "message": "Jump in"
   },
   "app.hosting.update-required.description": {
-    "message": "You need to update to use Modrinth Hosting through the Modrinth App"
+    "message": "You need to update to use Modrinth Hosting through Curserinth"
   },
   "app.hosting.update-required.download": {
     "message": "Download to update"
@@ -543,7 +732,7 @@
     "message": "Excited Modrinth Bot"
   },
   "app.hosting.update-required.title": {
-    "message": "Modrinth App update required"
+    "message": "Curserinth update required"
   },
   "app.install.phase.downloading_content": {
     "message": "Downloading content"
@@ -642,7 +831,7 @@
     "message": "Your changes haven't been shared yet"
   },
   "app.instance.admonitions.shared-instance.owner-update-body": {
-    "message": "You pushed an update to this shared instance from another Modrinth App installation. Download the latest changes to keep managing it from here."
+    "message": "You pushed an update to this shared instance from another Curserinth installation. Download the latest changes to keep managing it from here."
   },
   "app.instance.admonitions.shared-instance.owner-update-button": {
     "message": "Download update"
@@ -1416,7 +1605,7 @@
     "message": "Unpublish and leave {count} shared instances"
   },
   "app.library.unpublish-shared-instance.modal.admonition-body": {
-    "message": "{count, plural, one {This deletes the shared instance from Modrinth's servers. People using it in the Modrinth App will stop receiving updates, and it will be removed from your library.} other {This deletes these shared instances from Modrinth's servers. People using them in the Modrinth App will stop receiving updates, and they will be removed from your library.}}"
+    "message": "{count, plural, one {This deletes the shared instance from Modrinth's servers. People using it in Curserinth will stop receiving updates, and it will be removed from your library.} other {This deletes these shared instances from Modrinth's servers. People using them in Curserinth will stop receiving updates, and they will be removed from your library.}}"
   },
   "app.library.unpublish-shared-instance.modal.admonition-header": {
     "message": "{count, plural, one {Unpublishing shared instance} other {Unpublishing # shared instances}}"
@@ -1533,7 +1722,7 @@
     "message": "Pushed from another installation"
   },
   "app.modal.update-to-play.owner-description": {
-    "message": "These changes were pushed from another Modrinth App installation. Unpushed changes to shared content on this installation will be replaced."
+    "message": "These changes were pushed from another Curserinth installation. Unpushed changes to shared content on this installation will be replaced."
   },
   "app.modal.update-to-play.owner-header": {
     "message": "Update available"
@@ -1800,7 +1989,7 @@
     "message": "Export ZIP"
   },
   "app.screenshots.selection.global-export-filename": {
-    "message": "Modrinth screenshots.zip"
+    "message": "Curserinth screenshots.zip"
   },
   "app.screenshots.selection.instance-export-filename": {
     "message": "{instance} screenshots.zip"
@@ -1845,7 +2034,43 @@
     "message": "Share servers with friends"
   },
   "app.settings.app-version": {
-    "message": "Modrinth App {version}"
+    "message": "Curserinth {version}"
+  },
+  "app.settings.curseforge.api-key.clear": {
+    "message": "Clear key"
+  },
+  "app.settings.curseforge.api-key.cleared": {
+    "message": "Custom CurseForge API key cleared."
+  },
+  "app.settings.curseforge.api-key.description": {
+    "message": "Your key is stored in the launcher settings. Leave this field empty if you only want to use the environment-provided key."
+  },
+  "app.settings.curseforge.api-key.hide": {
+    "message": "Hide API key"
+  },
+  "app.settings.curseforge.api-key.label": {
+    "message": "CurseForge API key"
+  },
+  "app.settings.curseforge.api-key.placeholder": {
+    "message": "Enter your CurseForge API key"
+  },
+  "app.settings.curseforge.api-key.save": {
+    "message": "Save key"
+  },
+  "app.settings.curseforge.api-key.saved": {
+    "message": "CurseForge API key saved."
+  },
+  "app.settings.curseforge.api-key.show": {
+    "message": "Show API key"
+  },
+  "app.settings.curseforge.api-key.title": {
+    "message": "API key"
+  },
+  "app.settings.curseforge.description": {
+    "message": "CurseForge lets you browse and install mods from its catalog. A custom API key is used instead of the launcher default. The CURSEFORGE_API_KEY environment variable can also provide the default key."
+  },
+  "app.settings.curseforge.title": {
+    "message": "CurseForge API"
   },
   "app.settings.default-instance-options.environment-variables.description": {
     "message": "Environment variables set when launching an instance."
@@ -2112,7 +2337,7 @@
     "message": "Some of your instances cannot use this setting"
   },
   "app.settings.game-options.compatibility.reason.launcher-controlled": {
-    "message": "This setting is managed by Modrinth’s launch settings."
+    "message": "This setting is managed by Curserinth’s launch settings."
   },
   "app.settings.game-options.custom-value.placeholder": {
     "message": "Enter a value"
@@ -2954,11 +3179,8 @@
   "app.settings.operating-system.macos": {
     "message": "macOS"
   },
-  "app.settings.privacy.ads-consent.intro": {
-    "message": "Ads make Modrinth possible and fund creator payouts. Our partners may store or access cookies in the app to personalize ads and measure performance. You can opt out or manage your preferences below."
-  },
   "app.settings.privacy.discord-rich-presence.description": {
-    "message": "Show Modrinth App as your current activity on Discord. This does not affect Rich Presence added to instances by mods. Requires an app restart."
+    "message": "Show Curserinth as your current activity on Discord. This does not affect Rich Presence added to instances by mods. Requires an app restart."
   },
   "app.settings.privacy.discord-rich-presence.title": {
     "message": "Discord Rich Presence"
@@ -2970,7 +3192,7 @@
     "message": "Enable telemetry"
   },
   "app.settings.privacy.telemetry.installation-id.description": {
-    "message": "The installation ID is a randomly generated identifier for this copy of the Modrinth app. It isn't linked to your name, email, or account."
+    "message": "The installation ID is a randomly generated identifier for this copy of Curserinth. It isn't linked to your name, email, or account."
   },
   "app.settings.privacy.telemetry.installation-id.title": {
     "message": "Installation ID"
@@ -3018,10 +3240,10 @@
     "message": "Change to default"
   },
   "app.settings.resource-management.app-directory.description": {
-    "message": "Where Modrinth App stores instances and other files."
+    "message": "Where Curserinth stores instances and other files."
   },
   "app.settings.resource-management.app-directory.modal.admonition-body": {
-    "message": "You won't be able to use Modrinth App while we move your data. This may take a while."
+    "message": "You won't be able to use Curserinth while we move your data. This may take a while."
   },
   "app.settings.resource-management.app-directory.modal.admonition-header": {
     "message": "All your files will be moved"
@@ -3084,7 +3306,7 @@
     "message": "Failed to copy path"
   },
   "app.settings.resource-management.app-directory.pending": {
-    "message": "Your app directory will move to {path} the next time Modrinth App opens."
+    "message": "Your app directory will move to {path} the next time Curserinth opens."
   },
   "app.settings.resource-management.app-directory.title": {
     "message": "App directory"
@@ -3339,7 +3561,7 @@
     "message": "These settings changed elsewhere"
   },
   "app.settings.synced-options.game-settings.custom-empty": {
-    "message": "Settings added by mods will appear here after Modrinth finds them in one of your instances."
+    "message": "Settings added by mods will appear here after Curserinth finds them in one of your instances."
   },
   "app.settings.synced-options.game-settings.description": {
     "message": "Use the same game options across your instances."
@@ -3470,6 +3692,9 @@
   "app.settings.tabs.behavior": {
     "message": "Behavior"
   },
+  "app.settings.tabs.curseforge": {
+    "message": "CurseForge"
+  },
   "app.settings.tabs.features": {
     "message": "Features"
   },
@@ -3508,24 +3733,6 @@
   },
   "app.settings.troubleshooting.clear-cache.confirm.title": {
     "message": "Clear the app cache?"
-  },
-  "app.settings.troubleshooting.report-ad.copied": {
-    "message": "Copied"
-  },
-  "app.settings.troubleshooting.report-ad.copy": {
-    "message": "Copy ad details"
-  },
-  "app.settings.troubleshooting.report-ad.description": {
-    "message": "Seen an inappropriate or offensive ad? Copy its details while it's showing and send them to <support>Modrinth Support</support>. We'll review it and remove it."
-  },
-  "app.settings.troubleshooting.report-ad.no-ad.text": {
-    "message": "Wait for the ad to load, then try again."
-  },
-  "app.settings.troubleshooting.report-ad.no-ad.title": {
-    "message": "No ad found"
-  },
-  "app.settings.troubleshooting.report-ad.title": {
-    "message": "Report an ad"
   },
   "app.shared-instance-publish.preparing": {
     "message": "Preparing update…"
@@ -3726,10 +3933,10 @@
     "message": "Moving your app directory..."
   },
   "app.survey.body": {
-    "message": "Would you mind answering a few questions about your experience with Modrinth App?"
+    "message": "Would you mind answering a few questions about your experience with Curserinth?"
   },
   "app.survey.footer": {
-    "message": "This feedback will go directly to the Modrinth team and help guide future updates!"
+    "message": "This feedback will go directly to the Curserinth team and help guide future updates!"
   },
   "app.survey.no-thanks": {
     "message": "No thanks"
@@ -3738,7 +3945,7 @@
     "message": "Take survey"
   },
   "app.survey.title": {
-    "message": "Hey there Modrinth user!"
+    "message": "Hey there Curserinth user!"
   },
   "app.sync-instances-update.choose-source.data-packs": {
     "message": "Choose which instance to copy your data packs from. These packs are only used for the initial sync, and you can edit them from any instance afterward."
@@ -3825,13 +4032,13 @@
     "message": "Synced resource packs"
   },
   "app.update-popup.body.download-complete": {
-    "message": "Modrinth App v{version} has finished downloading. Reload to update now, or automatically when you close Modrinth App."
+    "message": "Curserinth v{version} has finished downloading. Reload to update now, or automatically when you close Curserinth."
   },
   "app.update-popup.body.linux": {
-    "message": "Modrinth App v{version} is available. Use your package manager to update for the latest features and fixes!"
+    "message": "Curserinth v{version} is available. Use your package manager to update for the latest features and fixes!"
   },
   "app.update-popup.body.metered": {
-    "message": "Modrinth App v{version} is available now! Since you're on a metered network, we didn't automatically download it."
+    "message": "Curserinth v{version} is available now! Since you're on a metered network, we didn't automatically download it."
   },
   "app.update-popup.changelog": {
     "message": "Changelog"
@@ -3882,7 +4089,7 @@
     "message": "Skip"
   },
   "app.welcome-screen.title": {
-    "message": "Welcome to Modrinth"
+    "message": "Welcome to Curserinth"
   },
   "app.world.server-modal.placeholder-address": {
     "message": "example.modrinth.gg"
@@ -4098,7 +4305,7 @@
     "message": "Unlink shared instance"
   },
   "installation-settings.unpublish-shared-instance.modal.admonition-body": {
-    "message": "This deletes the shared instance from Modrinth's servers. People using it in the Modrinth App will stop receiving updates, but your local instance and its content will stay on this device."
+    "message": "This deletes the shared instance from Modrinth's servers. People using it in Curserinth will stop receiving updates, but your local instance and its content will stay on this device."
   },
   "instance.action.create-shortcut": {
     "message": "Create shortcut"
@@ -4551,7 +4758,7 @@
     "message": "Network error"
   },
   "instance.shared-instance.owner-behind.text": {
-    "message": "A newer version was pushed from another Modrinth App installation. Download it, then try again."
+    "message": "A newer version was pushed from another Curserinth installation. Download it, then try again."
   },
   "instance.shared-instance.owner-behind.title": {
     "message": "Couldn't push update"

@@ -19,6 +19,20 @@ pub(crate) async fn connect(
 
     let db_path = settings_dir.join("app.db");
 
+    if let Some(data) = dirs::data_dir() {
+        let official = data
+            .join(super::dirs::OFFICIAL_APP_IDENTIFIER)
+            .join("app.db");
+        if db_path.try_exists()?
+            && official.try_exists()?
+            && same_file::is_same_file(&db_path, &official)?
+        {
+            return Err(ErrorKind::FSError(
+                "Curserinth cannot open the Modrinth database".into(),
+            )
+            .into());
+        }
+    }
     connect_app_db(&db_path).await
 }
 

@@ -8,24 +8,15 @@
 
 import './omorphia.css'
 
-import _FourOhFourNotFound from './branding/404.svg?component'
-// Branding
-import _ModrinthHostingColorIcon from './branding/hosting-icon.svg?component'
-import _BrowserWindowSuccessIllustration from './branding/illustrations/browser-window-success.svg?component'
-import _InviteBackgroundIllustration from './branding/illustrations/invite-bg.webp?url'
-import _ModrinthIcon from './branding/logo.svg?component'
-import _ModrinthPlusIcon from './branding/modrinth-plus.svg?component'
-import _ModrinthPlusColorIcon from './branding/plus-icon.svg?component'
-import _AngryRinthbot from './branding/rinthbot/angry.webp'
-import _AnnoyedRinthbot from './branding/rinthbot/annoyed.webp'
-import _ConfusedRinthbot from './branding/rinthbot/confused.webp'
-import _ExcitedRinthbot from './branding/rinthbot/excited.webp'
-import _LaughingRinthbot from './branding/rinthbot/laughing.webp'
-import _SadRinthbot from './branding/rinthbot/sad.webp'
-import _SleepingRinthbot from './branding/rinthbot/sleeping.webp'
-import _SobbingRinthbot from './branding/rinthbot/sobbing.webp'
-import _ThinkingRinthbot from './branding/rinthbot/thinking.webp'
-import _WavingRinthbot from './branding/rinthbot/waving.webp'
+// Keep upstream component names for consumers, using unbranded illustrations.
+import _BotImage from './icons/bot.svg?url'
+import _BrowserWindowSuccessIllustration from './icons/check-circle.svg?component'
+import _FourOhFourNotFound from './icons/circle-alert.svg?component'
+import _ModrinthIcon from './icons/globe.svg?component'
+import _ModrinthPlusIcon from './icons/plus.svg?component'
+import _ModrinthHostingColorIcon from './icons/server.svg?component'
+import _InviteBackgroundIllustration from './icons/sparkles.svg?url'
+import _ModrinthPlusColorIcon from './icons/square-plus.svg?component'
 // External Icons
 import _AppleIcon from './external/apple.svg?component'
 import _BlueskyIcon from './external/bluesky.svg?component'
@@ -93,16 +84,16 @@ export const FourOhFourNotFound = _FourOhFourNotFound
 export const ModrinthPlusIcon = _ModrinthPlusIcon
 export const ModrinthHostingColorIcon = _ModrinthHostingColorIcon
 export const ModrinthPlusColorIcon = _ModrinthPlusColorIcon
-export const AngryRinthbot = _AngryRinthbot
-export const AnnoyedRinthbot = _AnnoyedRinthbot
-export const ConfusedRinthbot = _ConfusedRinthbot
-export const ExcitedRinthbot = _ExcitedRinthbot
-export const LaughingRinthbot = _LaughingRinthbot
-export const SadRinthbot = _SadRinthbot
-export const SleepingRinthbot = _SleepingRinthbot
-export const SobbingRinthbot = _SobbingRinthbot
-export const ThinkingRinthbot = _ThinkingRinthbot
-export const WavingRinthbot = _WavingRinthbot
+export const AngryRinthbot = _BotImage
+export const AnnoyedRinthbot = _BotImage
+export const ConfusedRinthbot = _BotImage
+export const ExcitedRinthbot = _BotImage
+export const LaughingRinthbot = _BotImage
+export const SadRinthbot = _BotImage
+export const SleepingRinthbot = _BotImage
+export const SobbingRinthbot = _BotImage
+export const ThinkingRinthbot = _BotImage
+export const WavingRinthbot = _BotImage
 export const PayPalColorIcon = _PayPalColorIcon
 export const VenmoColorIcon = _VenmoColorIcon
 export const DiscordColorIcon = _DiscordColorIcon

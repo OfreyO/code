@@ -1141,9 +1141,7 @@ impl Process {
         )
         .await;
 
-        // Publish play time update
-        // Allow failure, it will be stored locally and sent next time
-        // Sent in another thread as first call may take a couple seconds and hold up process ending
+        // Consolidate local playtime after exit.
         let playtime_instance_id = instance_id.clone();
         tokio::spawn(async move {
             if let Err(e) =

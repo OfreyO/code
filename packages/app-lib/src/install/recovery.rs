@@ -826,6 +826,7 @@ fn display_from_request(
             icon: None,
         }),
         InstallRequest::DuplicateInstance { .. }
+        | InstallRequest::CurseForgeModpack { .. }
         | InstallRequest::InstallExistingInstance { .. }
         | InstallRequest::InstallPackToExistingInstance { .. }
 		| InstallRequest::BulkUpdateContent { .. }

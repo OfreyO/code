@@ -1,6 +1,7 @@
 //! API for interacting with Theseus
 pub mod analytics;
 pub mod cache;
+pub mod curseforge;
 pub mod debug_info;
 pub mod friends;
 pub mod handler;
@@ -48,7 +49,7 @@ pub mod data {
 
 pub mod prelude {
     pub use crate::{
-        State,
+        State, curseforge,
         data::*,
         event::CommandPayload,
         install, instance, jre, metadata, minecraft_auth, mr_auth,

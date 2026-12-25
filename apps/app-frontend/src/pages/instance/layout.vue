@@ -279,8 +279,12 @@ useQuery(
 		queryKey: instanceKeys.contentUpdateCheck(instanceId.value),
 		queryFn: async () => {
 			const targetInstanceId = instanceId.value
-			await refresh_content_updates(targetInstanceId)
-			await invalidateContent(targetInstanceId)
+			try {
+				await refresh_content_updates(targetInstanceId)
+			} finally {
+				// One catalog can refresh successfully while the other is offline.
+				await invalidateContent(targetInstanceId)
+			}
 			return targetInstanceId
 		},
 		enabled:

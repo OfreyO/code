@@ -1,54 +1,59 @@
-<picture>
-	<source media="(prefers-color-scheme: light)" srcset=".github/assets/monorepo_cover_light.png">
-	<img alt="Modrinth Monorepo Cover" src=".github/assets/monorepo_cover.png">
-</picture>
+<p align="center">
+  <img src="apps/app-frontend/src/assets/branding/curserinth-mark.svg" width="92" height="92" alt="">
+</p>
 
-![Issues](https://img.shields.io/github/issues-raw/Modrinth/code?color=c78aff&label=issues&style=for-the-badge)
-![Pull Requests](https://img.shields.io/github/issues-pr-raw/Modrinth/code?color=c78aff&label=PRs&style=for-the-badge)
-![Contributors](https://img.shields.io/github/contributors/Modrinth/code?color=c78aff&label=contributors&style=for-the-badge)
-![Lines of Code](https://img.shields.io/endpoint?url=https://loctopus.creeperkatze.dev/github/modrinth/code/badge?style=flat&logoColor=white&color=c78aff&style=for-the-badge)
-![Commit Activity](https://img.shields.io/github/commit-activity/m/Modrinth/code?color=c78aff&label=commits&style=for-the-badge)
-![Last Commit](https://img.shields.io/github/last-commit/Modrinth/code?color=c78aff&label=last%20commit&style=for-the-badge)
+<h1 align="center">Curserinth</h1>
 
-## Modrinth Monorepo
+<p align="center">
+  Лаунчер Minecraft Java Edition с каталогами Modrinth и CurseForge.<br>
+  <a href="https://github.com/OfreyO/code/releases/latest"><strong>Скачать для Windows x64</strong></a> ·
+  <a href="README.en.md">English</a> ·
+  <a href="#сборка">Сборка</a>
+</p>
 
-Welcome to the Modrinth Monorepo, the primary codebase for the Modrinth website, app, API and documentation. It contains ![Lines of code](https://img.shields.io/endpoint?url=https://loctopus.creeperkatze.dev/github/modrinth/code/badge%3Fformat%3Dhuman&logoColor=white&color=black&label=) lines of code and has ![Contributors](https://img.shields.io/github/contributors/Modrinth/code?color=black&label=) contributors!
+Curserinth — независимый форк [Modrinth App](https://github.com/modrinth/code/tree/main/apps/app). В одной сборке можно использовать моды из обоих каталогов. При переключении источника сохраняются выбранная сборка и расположение элементов управления.
 
-If you're not a developer and you've stumbled upon this repository, you can access the web interface on the [Modrinth website](https://modrinth.com) and download the latest release of the app [here](https://modrinth.com/app).
+## Установка
 
-## Development
+1. Откройте [последний релиз](https://github.com/OfreyO/code/releases/latest) и скачайте установщик `Curserinth_1.0.0_x64-setup.exe`. Для запуска без установки выберите `Curserinth.exe`. Оба варианта сохраняют данные в AppData.
+2. Войдите в аккаунт Microsoft с лицензией Minecraft Java Edition. Создайте сборку и выберите версию игры и загрузчик модов.
+3. Чтобы подключить CurseForge, откройте **Настройки → CurseForge** и введите свой [ключ CurseForge Core API](https://console.curseforge.com/). Для Modrinth этот ключ не нужен.
+4. В сборке нажмите **Найти проекты**, выберите каталог и нажмите **Установить**. Лаунчер подберёт совместимую версию и обязательные зависимости. Для выбора конкретного выпуска откройте карточку проекта.
 
-This repository contains several projects. For detailed development information, please refer to their respective guides:
+Файлы релиза не подписаны. Сверить контрольную сумму можно командой `Get-FileHash .\Curserinth.exe -Algorithm SHA256` и файлом `SHA256SUMS.txt` из того же релиза.
 
-| Project       | Directory              | Guide                                                     |
-| ------------- | ---------------------- | --------------------------------------------------------- |
-| Website       | `apps/frontend`        | [Guide](https://docs.modrinth.com/contributing/knossos/)  |
-| App           | `apps/app`             | [Guide](https://docs.modrinth.com/contributing/theseus/)  |
-| API           | `apps/labrinth`        | [Guide](https://docs.modrinth.com/contributing/labrinth/) |
-| Documentation | `apps/docs`            | [Guide](https://docs.modrinth.com/contributing/docs/)     |
+## Что изменилось
 
-Shared libraries live in `packages/`.
+- **Управление контентом.** В общем списке видны авторы и версии модов CurseForge. Доступны обновление, смена версии и распознавание ранее установленных файлов.
+- **Интерфейс.** Оранжевые акценты, собственное оформление, сворачиваемая лента новостей. Рекламные блоки убраны.
+- **Отдельные данные.** По умолчанию используется `%APPDATA%\CursedrinthApp`. Написание имени папки сохранено для совместимости. Схема ссылок форка — `curserinth://`. Установщик оставляет ссылки `modrinth://` и ассоциацию `.mrpack` оригинальному приложению.
+- **Обновления.** Обновления модов доступны в лаунчере. Новые версии самого Curserinth устанавливаются вручную из [Releases](https://github.com/OfreyO/code/releases).
 
-## Contributing
+## Приватность и ограничения
 
-We welcome contributions! Before submitting any contributions, please read our [contributing guidelines](https://docs.modrinth.com/contributing/getting-started/).
+В лаунчере отключены аналитика использования, отчёты Sentry и отправка игрового времени. Для входа, поиска, проверки обновлений и загрузок нужны сетевые запросы. Для распознавания модов CurseForge получает числовые отпечатки файлов. Настройки самого Minecraft и сторонних модов действуют отдельно.
 
-If you plan to fork this repository for your own purposes, please review our [copying guidelines](COPYING.md).
+Ключ CurseForge сохраняется в локальной базе лаунчера. Вместо сохранения в настройках можно задать переменную окружения `CURSEFORGE_API_KEY` перед запуском. Не публикуйте ключ, базу `app.db` и её резервные копии.
 
-## Sponsors
+Если автор ограничил сторонние загрузки, лаунчер предложит скачать файл вручную. Сортировка Relevance учитывает популярность и совпадение названия в пределах страницы. Порядок результатов может отличаться от сайта CurseForge.
 
-[![CI powered by Namespace](https://namespace.so/oss/badge.svg)](https://namespace.so/github-actions/?utm_source=oss&utm_campaign=modrinth)
+## Сборка
 
-Thanks to [Namespace](https://namespace.so/github-actions/?utm_source=oss&utm_campaign=modrinth) for sponsoring Modrinth's CI.
+Для Windows x64 понадобятся Node.js и pnpm версий из [`.nvmrc`](.nvmrc) и [`package.json`](package.json), Rust из [`rust-toolchain.toml`](rust-toolchain.toml) и [зависимости Tauri для Windows](https://v2.tauri.app/start/prerequisites/).
 
-## Security
+Из корня репозитория в PowerShell выполните
 
-If you discover a security vulnerability within our codebase, please follow our [responsible disclosure guidelines](https://modrinth.com/legal/security).
+```powershell
+pnpm install --frozen-lockfile
+$env:SQLX_OFFLINE = 'true'
+Set-Location apps/app
+pnpm exec tauri build --config tauri-release.conf.json --bundles nsis --ci -- --locked
+```
 
-## Support
+Приложение появится в `target/release`, установщик — в `target/release/bundle/nsis`. Ключ CurseForge для сборки не требуется.
 
-If you need help with the Modrinth web interface or app, please visit our [support page](https://support.modrinth.com). For general inquiries, you can also join our [Discord server](https://discord.modrinth.com).
+## Авторы и лицензия
 
-## License
+Основа проекта — [modrinth/code](https://github.com/modrinth/code). Изменения форка поддерживает [OfreyO](https://github.com/OfreyO). Curserinth не является официальным продуктом Modrinth, CurseForge, Mojang или Microsoft.
 
-All packages in this repository are licensed under their respective licenses. See the [copying guidelines](COPYING.md) for details, including restrictions on Modrinth branding.
+Код [настольного приложения](apps/app/LICENSE) и [интерфейса](apps/app-frontend/LICENSE) распространяется по GPL-3.0-only. Для других частей монорепозитория действуют собственные лицензии. См. [COPYING.md](COPYING.md).

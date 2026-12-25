@@ -8,6 +8,7 @@ import {
 	WrenchIcon,
 } from '@modrinth/assets'
 import { Admonition, Button, ButtonLink, Collapsible, NewModal } from '@modrinth/ui'
+import { vSafeInline } from '@modrinth/ui/src/utils/safe-inline-content'
 import { computed, ref } from 'vue'
 
 import { handleSevereError } from '@/composables/use-error.js'
@@ -110,10 +111,9 @@ async function inspectDebugInfo(text: string) {
 								>
 									{{ index + 1 }}
 								</span>
-								<!-- eslint-disable-next-line vue/no-v-html -->
 								<span
+									v-safe-inline:links="step"
 									class="text-sm [&_a]:text-info [&_a]:font-medium [&_a]:underline"
-									v-html="step"
 								/>
 							</li>
 						</ol>

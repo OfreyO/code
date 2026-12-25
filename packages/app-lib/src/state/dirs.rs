@@ -15,6 +15,9 @@ pub const METADATA_FOLDER_NAME: &str = "meta";
 pub const SYNCED_OPTIONS_FOLDER_NAME: &str = "synced-options";
 pub const STORE_FOLDER_NAME: &str = "store";
 
+pub(super) const OFFICIAL_APP_IDENTIFIER: &str = "ModrinthApp";
+const FORK_APP_IDENTIFIER: &str = "CursedrinthApp";
+
 #[derive(Clone, Debug)]
 pub struct DirectoryInfo {
     pub settings_dir: PathBuf, // Base settings directory- app database
@@ -34,8 +37,56 @@ impl DirectoryInfo {
     // Get the settings directory
     // init() is not needed for this function
     pub fn initial_settings_dir_path(app_identifier: &str) -> Option<PathBuf> {
-        Self::env_path("THESEUS_CONFIG_DIR")
-            .or_else(|| Some(dirs::data_dir()?.join(app_identifier)))
+        let identifier =
+            if app_identifier.eq_ignore_ascii_case(OFFICIAL_APP_IDENTIFIER) {
+                FORK_APP_IDENTIFIER
+            } else {
+                app_identifier
+            };
+        let path = dirs::data_dir()?.join(identifier);
+        Self::ensure_separate_directory(&path).ok()?;
+        Some(path)
+    }
+
+    pub(crate) fn ensure_separate_directory(
+        path: &std::path::Path,
+    ) -> crate::Result<()> {
+        let official = dirs::data_dir()
+            .ok_or_else(|| ErrorKind::FSError("Missing data directory".into()))?
+            .join(OFFICIAL_APP_IDENTIFIER);
+        Self::check_directory_overlap(path, &official)
+    }
+
+    fn check_directory_overlap(
+        path: &std::path::Path,
+        official: &std::path::Path,
+    ) -> crate::Result<()> {
+        if path.starts_with(official) || official.starts_with(path) {
+            return Err(ErrorKind::FSError(
+                "Curserinth cannot share the Modrinth data directory".into(),
+            )
+            .into());
+        }
+        if !official.try_exists()? {
+            return Ok(());
+        }
+        let official = official.canonicalize()?;
+        for ancestor in path.ancestors() {
+            if ancestor.try_exists()? {
+                let resolved = ancestor.canonicalize()?;
+                if resolved.starts_with(&official)
+                    || (ancestor == path && official.starts_with(&resolved))
+                {
+                    return Err(ErrorKind::FSError(
+                        "Curserinth cannot share the Modrinth data directory"
+                            .into(),
+                    )
+                    .into());
+                }
+                break;
+            }
+        }
+        Ok(())
     }
 
     /// Get all paths needed for Theseus to operate properly
@@ -224,12 +275,6 @@ impl DirectoryInfo {
         self.config_dir.join(CACHES_FOLDER_NAME)
     }
 
-    /// Get path from environment variable
-    #[inline]
-    fn env_path(name: &str) -> Option<PathBuf> {
-        std::env::var_os(name).map(PathBuf::from)
-    }
-
     #[tracing::instrument(skip(settings, pool, _io_semaphore))]
     pub async fn move_launcher_directory(
         settings: &mut Settings,
@@ -240,6 +285,112 @@ impl DirectoryInfo {
         Self::try_move_launcher_directory(settings, pool, app_identifier)
             .await
             .context(ErrorKind::DirectoryMoveFailed)
+    }
+
+    /// A clone of the official data directory contains absolute paths pointing
+    /// at the official launcher. Rebase them before the directory move logic
+    /// gets a chance to treat that directory as a user-selected destination.
+    pub async fn rebase_cloned_launcher_directory(
+        settings: &mut Settings,
+        pool: &sqlx::SqlitePool,
+        app_identifier: &str,
+    ) -> crate::Result<()> {
+        if app_identifier != FORK_APP_IDENTIFIER {
+            return Ok(());
+        }
+
+        let Some(initial) = Self::initial_settings_dir_path(app_identifier)
+        else {
+            return Ok(());
+        };
+        let Some(parent) = initial.parent() else {
+            return Ok(());
+        };
+        let legacy = parent.join(OFFICIAL_APP_IDENTIFIER);
+        let matches_legacy = |value: &Option<String>| {
+            value.as_deref().is_some_and(|path| {
+                PathBuf::from(path).components().eq(legacy.components())
+            })
+        };
+        if !matches_legacy(&settings.custom_dir)
+            && !matches_legacy(&settings.prev_custom_dir)
+        {
+            return Ok(());
+        }
+
+        let legacy = legacy.to_string_lossy().into_owned();
+        let replacement = initial.to_string_lossy().into_owned();
+        if legacy == replacement {
+            return Ok(());
+        }
+
+        let escaped_legacy = legacy.replace('\\', "\\\\");
+        let escaped_replacement = replacement.replace('\\', "\\\\");
+        let forward_legacy = legacy.replace('\\', "/");
+        let forward_replacement = replacement.replace('\\', "/");
+        let double_forward_legacy = legacy.replace('\\', "//");
+        let double_forward_replacement = replacement.replace('\\', "//");
+
+        let mut transaction = pool.begin().await?;
+        // These are the tables written by the launcher that persist absolute
+        // config, cache, metadata, instance, install job, or synced-option paths.
+        for table in [
+            "settings",
+            "java_versions",
+            "cache",
+            "instances",
+            "install_jobs",
+            "game_option_locale_origins",
+        ] {
+            let columns: Vec<String> =
+                sqlx::query_scalar("SELECT name FROM pragma_table_info(?)")
+                    .bind(table)
+                    .fetch_all(&mut *transaction)
+                    .await?;
+
+            for column in columns {
+                let table = table.replace('"', "\"\"");
+                let column = column.replace('"', "\"\"");
+                let statement = format!(
+                    r#"UPDATE "{table}" SET "{column}" = REPLACE(REPLACE(REPLACE(REPLACE(CAST("{column}" AS TEXT), ?, ?), ?, ?), ?, ?), ?, ?) WHERE typeof("{column}") = 'text' AND (instr("{column}", ?) > 0 OR instr("{column}", ?) > 0 OR instr("{column}", ?) > 0 OR instr("{column}", ?) > 0)"#
+                );
+                // Table and column identifiers come from the fixed table list
+                // above and the schema itself; both are quoted as identifiers.
+                sqlx::query(sqlx::AssertSqlSafe(statement))
+                    .bind(&legacy)
+                    .bind(&replacement)
+                    .bind(&escaped_legacy)
+                    .bind(&escaped_replacement)
+                    .bind(&forward_legacy)
+                    .bind(&forward_replacement)
+                    .bind(&double_forward_legacy)
+                    .bind(&double_forward_replacement)
+                    .bind(&legacy)
+                    .bind(&escaped_legacy)
+                    .bind(&forward_legacy)
+                    .bind(&double_forward_legacy)
+                    .execute(&mut *transaction)
+                    .await?;
+            }
+        }
+        transaction.commit().await?;
+
+        let rebase = |value: Option<String>| {
+            value.map(|path| {
+                if PathBuf::from(&path)
+                    .components()
+                    .eq(PathBuf::from(&legacy).components())
+                {
+                    replacement.clone()
+                } else {
+                    path.replace(&legacy, &replacement)
+                }
+            })
+        };
+        settings.custom_dir = rebase(settings.custom_dir.take());
+        settings.prev_custom_dir = rebase(settings.prev_custom_dir.take());
+        tracing::info!("Rebased cloned launcher data paths to {}", replacement);
+        Ok(())
     }
 
     async fn try_move_launcher_directory(
@@ -261,6 +412,7 @@ impl DirectoryInfo {
             Some(previous) => Some(fs::canonicalize(previous).await?),
             None => None,
         };
+        Self::ensure_separate_directory(&destination)?;
         fs::create_dir_all(&destination).await?;
         let destination_root = fs::canonicalize(&destination).await?;
         let moving = previous_root
@@ -286,6 +438,7 @@ impl DirectoryInfo {
             .chain(std::iter::once(&destination))
             .chain(pending_roots)
         {
+            Self::ensure_separate_directory(root)?;
             let root = fs::canonicalize(root).await?;
             if locked_roots.insert(root.clone()) {
                 move_locks.push(
@@ -323,5 +476,27 @@ impl DirectoryInfo {
         }
         drop(move_locks);
         Ok(())
+    }
+}
+
+#[cfg(test)]
+mod isolation_tests {
+    use super::*;
+
+    #[test]
+    fn reject_official_data_and_allow_sibling() {
+        let base = tempfile::tempdir().unwrap();
+        let official = base.path().join(OFFICIAL_APP_IDENTIFIER);
+        let check = |path: &std::path::Path| {
+            DirectoryInfo::check_directory_overlap(path, &official)
+        };
+        assert!(check(&official).is_err());
+        std::fs::create_dir(&official).unwrap();
+        assert!(check(&official.join("profiles")).is_err());
+        assert!(check(base.path()).is_err());
+        assert!(check(&base.path().join(FORK_APP_IDENTIFIER)).is_ok());
+        assert!(
+            check(&official.join("..").join(OFFICIAL_APP_IDENTIFIER)).is_err()
+        );
     }
 }

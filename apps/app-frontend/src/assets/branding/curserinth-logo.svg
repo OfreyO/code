@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 98" role="img" aria-label="Curserinth">
+	<path fill="#ff791f" d="M88 23 70 34 49 22 25 36v26l24 14 21-12 18 11-34 20q-5 3-10 0L12 76q-5-3-5-9V31q0-6 5-9L44 3q5-3 10 0Z"/>
+	<path fill="#ff791f" d="M43 36q0-4 4-2l22 13q4 2 0 4L47 64q-4 2-4-2Z"/>
+	<g fill="none" stroke="currentColor" stroke-width="10" stroke-linejoin="round">
+		<path d="M153 32a23 23 0 1 0 0 34"/>
+		<path d="M166 37v22a13 13 0 0 0 26 0V37m0 20v18"/>
+		<path d="M210 37v38m0-21q0-14 15-14"/>
+		<path d="M259 44c-7-6-23-6-23 3 0 11 24 6 24 17 0 10-17 10-26 3"/>
+		<path d="M300 67c-11 10-29 4-29-11 0-21 30-22 30 0h-30"/>
+		<g stroke="var(--curserinth-accent, #ff791f)">
+			<path d="M314 37v38m0-21q0-14 15-14M343 37v38"/>
+			<circle cx="343" cy="25" r="6" fill="var(--curserinth-accent, #ff791f)" stroke="none"/>
+			<path d="M361 37v38m0-21a13 13 0 0 1 26 0v21M406 26v35q0 11 12 11h3m-25-30h25M434 20v55m0-21a13 13 0 0 1 26 0v21"/>
+		</g>
+	</g>
+</svg>

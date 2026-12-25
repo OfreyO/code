@@ -355,7 +355,7 @@ fn flush_path(path: &Path) -> std::io::Result<()> {
         let permissions = metadata.permissions();
         if permissions.readonly() {
             let mut writable = permissions.clone();
-            writable.set_readonly(false);
+            crate::util::io::enable_owner_write(&mut writable);
             std::fs::set_permissions(path, writable)?;
         }
         let result = std::fs::OpenOptions::new()
@@ -873,7 +873,7 @@ pub(crate) async fn remove_migrated_tree(root: &Path) -> crate::Result<()> {
                 }
             } else if metadata.is_file() && metadata.permissions().readonly() {
                 let mut permissions = metadata.permissions();
-                permissions.set_readonly(false);
+                crate::util::io::enable_owner_write(&mut permissions);
                 fs::set_permissions(path, permissions).await?;
             }
         }

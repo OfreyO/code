@@ -10,7 +10,7 @@ use crate::state::{
 };
 use crate::util::fetch::INSECURE_REQWEST_CLIENT;
 
-#[tracing::instrument]
+#[tracing::instrument(skip_all)]
 pub async fn check_reachable() -> crate::Result<()> {
     let resp = INSECURE_REQWEST_CLIENT
         .get("https://sessionserver.mojang.com/session/minecraft/hasJoined")
@@ -23,14 +23,14 @@ pub async fn check_reachable() -> crate::Result<()> {
     Ok(())
 }
 
-#[tracing::instrument]
+#[tracing::instrument(skip_all)]
 pub async fn begin_login() -> crate::Result<MinecraftLoginFlow> {
     let state = State::get().await?;
 
     crate::state::login_begin(&state.pool).await
 }
 
-#[tracing::instrument]
+#[tracing::instrument(skip_all)]
 pub async fn finish_login(
     code: &str,
     flow: MinecraftLoginFlow,
@@ -51,14 +51,14 @@ pub async fn finish_login(
     Ok(credentials)
 }
 
-#[tracing::instrument]
+#[tracing::instrument(skip_all)]
 pub async fn get_default_user() -> crate::Result<Option<uuid::Uuid>> {
     let state = State::get().await?;
     let user = Credentials::get_default_credential(&state.pool).await?;
     Ok(user.map(|user| user.offline_profile.id))
 }
 
-#[tracing::instrument]
+#[tracing::instrument(skip_all)]
 pub async fn set_default_user(user: uuid::Uuid) -> crate::Result<()> {
     let state = State::get().await?;
     let users = Credentials::get_all(&state.pool).await?;
@@ -73,7 +73,7 @@ pub async fn set_default_user(user: uuid::Uuid) -> crate::Result<()> {
 }
 
 /// Remove a user account from the database
-#[tracing::instrument]
+#[tracing::instrument(skip_all)]
 pub async fn remove_user(uuid: uuid::Uuid) -> crate::Result<()> {
     let state = State::get().await?;
 
@@ -103,7 +103,7 @@ pub async fn remove_user(uuid: uuid::Uuid) -> crate::Result<()> {
 }
 
 /// Get a copy of the list of all user credentials
-#[tracing::instrument]
+#[tracing::instrument(skip_all)]
 pub async fn users() -> crate::Result<Vec<Credentials>> {
     let state = State::get().await?;
     let users = Credentials::get_all(&state.pool).await?;

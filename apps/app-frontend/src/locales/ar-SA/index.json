@@ -128,21 +128,6 @@
   "app.action-bar.view-logs": {
     "message": "عرض السجلات"
   },
-  "app.ads-consent.accept": {
-    "message": "قبول الكل"
-  },
-  "app.ads-consent.body": {
-    "message": "تُتيح الإعلانات استمرارية Modrinth وتُمول مدفوعات المنشئين. قد يقوم شركاؤنا بتخزين أو الوصول إلى ملفات تعريف الارتباط (cookies) في التطبيق لتخصيص الإعلانات وقياس الأداء."
-  },
-  "app.ads-consent.manage": {
-    "message": "إدارة التفضيلات"
-  },
-  "app.ads-consent.reject": {
-    "message": "رفض الكل"
-  },
-  "app.ads-consent.title": {
-    "message": "خصوصيتك وكيف تساهم الإعلانات في دعم Modrinth"
-  },
   "app.appearance-settings.compact-mode.description": {
     "message": "عرض مثيلات المكتبة بتنسيق صفّي مضغوط."
   },
@@ -162,7 +147,7 @@
     "message": "إخفاء الاسم"
   },
   "app.appearance-settings.minimize-launcher.description": {
-    "message": "تصغير تطبيق Modrinth عند تشغيل Minecraft."
+    "message": "تصغير تطبيق Curserinth عند تشغيل Minecraft."
   },
   "app.appearance-settings.minimize-launcher.title": {
     "message": "تصغير التطبيق"
@@ -204,7 +189,7 @@
     "message": "الصفحة الرئيسية والمحتوى"
   },
   "app.behavior-settings.refocus-on-game-close.description": {
-    "message": "اظهر تطبيق Modrinth عند الخروج من ماينكرافت."
+    "message": "اظهر تطبيق Curserinth عند الخروج من ماينكرافت."
   },
   "app.behavior-settings.refocus-on-game-close.title": {
     "message": "اعد التركيز علي التطبيق عندما تغلق ماينكرافت"
@@ -498,7 +483,7 @@
     "message": "ابدأ اللعب"
   },
   "app.hosting.update-required.description": {
-    "message": "يجب عليك التحديث لاستخدام Modrinth Hosting بواسطة تطبيق Modrinth"
+    "message": "يجب عليك التحديث لاستخدام Modrinth Hosting بواسطة تطبيق Curserinth"
   },
   "app.hosting.update-required.download": {
     "message": "نزّل للتحديث"
@@ -507,7 +492,7 @@
     "message": "بوت Modrinth المتحمّس"
   },
   "app.hosting.update-required.title": {
-    "message": "يلزم تحديث تطبيق Modrinth"
+    "message": "يلزم تحديث تطبيق Curserinth"
   },
   "app.install.phase.downloading_content": {
     "message": "جارٍ تنزيل المحتوى"
@@ -1557,7 +1542,7 @@
     "message": "تصدير ZIP"
   },
   "app.screenshots.selection.global-export-filename": {
-    "message": "Modrinth screenshots.zip"
+    "message": "Curserinth screenshots.zip"
   },
   "app.screenshots.selection.instance-export-filename": {
     "message": "{instance} screenshots.zip"
@@ -1587,7 +1572,7 @@
     "message": "الاقدم"
   },
   "app.settings.app-version": {
-    "message": "تطبيق Modrinth {version}"
+    "message": "تطبيق Curserinth {version}"
   },
   "app.settings.default-instance-options.environment-variables.description": {
     "message": "متغيرات البيئة المحددة عند تشغيل النسخة."
@@ -1854,7 +1839,7 @@
     "message": "بعض نموذج الخاصة بك لا يمكن استخدام هذا الإعداد"
   },
   "app.settings.game-options.compatibility.reason.launcher-controlled": {
-    "message": "تتم إدارة هذا الإعداد بواسطة إعدادات تشغيل مودرينث."
+    "message": "تتم إدارة هذا الإعداد بواسطة إعدادات تشغيل Curserinth."
   },
   "app.settings.game-options.custom-value.placeholder": {
     "message": "أدخل القيمة"
@@ -2687,11 +2672,8 @@
   "app.settings.operating-system.macos": {
     "message": "macOS"
   },
-  "app.settings.privacy.ads-consent.intro": {
-    "message": "الإعلانات تجعل Modrinth ممكناً وتمول مدفوعات المنشئين. قد يقوم شركاؤنا بتخزين أو الوصول إلى ملفات تعريف الارتباط (cookies) في التطبيق لتخصيص الإعلانات وقياس الأداء. يمكنك إلغاء الاشتراك أو إدارة تفضيلاتك أدناه."
-  },
   "app.settings.privacy.discord-rich-presence.description": {
-    "message": "إظهار تطبيق Modrinth كنشاطك الحالي على Discord. لا يؤثر هذا على الـ Rich Presence المُضاف للنسخ بواسطة المودات. يتطلب إعادة تشغيل التطبيق."
+    "message": "إظهار تطبيق Curserinth كنشاطك الحالي على Discord. لا يؤثر هذا على الـ Rich Presence المُضاف للنسخ بواسطة المودات. يتطلب إعادة تشغيل التطبيق."
   },
   "app.settings.privacy.discord-rich-presence.title": {
     "message": "Discord Rich Presence"
@@ -2880,7 +2862,7 @@
     "message": "تم تغيير هذه الإعدادات في مكان آخر"
   },
   "app.settings.synced-options.game-settings.custom-empty": {
-    "message": "ستظهر الإعدادات المضافة من قبل المودات هنا بعد أن يجدها مودرينث في واحدة من الحالات الخاصة بك."
+    "message": "ستظهر الإعدادات المضافة من قبل المودات هنا بعد أن يجدها Curserinth في واحدة من الحالات الخاصة بك."
   },
   "app.settings.synced-options.game-settings.description": {
     "message": "استخدم نفس سجل الأوامر عبر النسخ الخاصة بك."
@@ -3046,24 +3028,6 @@
   },
   "app.settings.troubleshooting.clear-cache.confirm.title": {
     "message": "مسح ذاكرة التخزين المؤقت للتطبيق؟"
-  },
-  "app.settings.troubleshooting.report-ad.copied": {
-    "message": "تم النسخ"
-  },
-  "app.settings.troubleshooting.report-ad.copy": {
-    "message": "نسخ تفاصيل الإعلان"
-  },
-  "app.settings.troubleshooting.report-ad.description": {
-    "message": "هل رأيت إعلانا غير مناسب أو هجوميا؟ انسخ تفاصيله أثناء عرضها وإرسالها إلى <support> الدعم المتوسط</support>. سنقوم بمراجعتها وإزالتها."
-  },
-  "app.settings.troubleshooting.report-ad.no-ad.text": {
-    "message": "انتظر لتحميل الإعلان، ثم حاول مرة أخرى."
-  },
-  "app.settings.troubleshooting.report-ad.no-ad.title": {
-    "message": "لا توجد إعلانات"
-  },
-  "app.settings.troubleshooting.report-ad.title": {
-    "message": "الإبلاغ عن إعلان"
   },
   "app.shared-instance-publish.preparing": {
     "message": "جارٍ تحضير التحديث..."
@@ -3249,10 +3213,10 @@
     "message": "تشغيل"
   },
   "app.survey.body": {
-    "message": "هل تمانع في الإجابة على بضعة أسئلة حول تجربتك مع تطبيق Modrinth؟"
+    "message": "هل تمانع في الإجابة على بضعة أسئلة حول تجربتك مع تطبيق Curserinth؟"
   },
   "app.survey.footer": {
-    "message": "ستنتقل هذه الملاحظات مباشرة إلى فريق Modrinth وتساعد في توجيه التحديثات القادمة!أهلاً بك يا مستخدم Modrinth!"
+    "message": "ستنتقل هذه الملاحظات مباشرة إلى فريق Curserinth وتساعد في توجيه التحديثات القادمة!أهلاً بك يا مستخدم Curserinth!"
   },
   "app.survey.no-thanks": {
     "message": "لا شكراً"
@@ -3261,7 +3225,7 @@
     "message": "شارك في الاستطلاع"
   },
   "app.survey.title": {
-    "message": "أهلاً بك يا مستخدم Modrinth!"
+    "message": "أهلاً بك يا مستخدم Curserinth!"
   },
   "app.sync-instances-update.choose-source.data-packs": {
     "message": "اختر النسخة التي تود نسخ أشرطة أدوات الإبداع المحفوظة منها. تُستخدم هذه الأشرطة فقط للمزامنة الأولية، ويمكنك تعديلها من أي نسخة بعد ذلك."
@@ -3348,13 +3312,13 @@
     "message": "حزم الموارد المتزامنة"
   },
   "app.update-popup.body.download-complete": {
-    "message": "انتهى تنزيل تطبيق Modrinth v{version}. أعد التحميل للتحديث الآن، أو تلقائيًا عند إغلاق تطبيق Modrinth."
+    "message": "انتهى تنزيل تطبيق Curserinth v{version}. أعد التحميل للتحديث الآن، أو تلقائيًا عند إغلاق تطبيق Curserinth."
   },
   "app.update-popup.body.linux": {
-    "message": "يتوفر الآن Modrinth App v{version}. استخدم مدير الحزم لتحديث التطبيق والحصول على أحدث الميزات والإصلاحات!"
+    "message": "يتوفر الآن Curserinth App v{version}. استخدم مدير الحزم لتحديث التطبيق والحصول على أحدث الميزات والإصلاحات!"
   },
   "app.update-popup.body.metered": {
-    "message": "تطبيق Modrinth v{version} متاح الآن! وبما أنك متصل بشبكة مقيّدة، لم نقم بتنزيله تلقائيًا."
+    "message": "تطبيق Curserinth v{version} متاح الآن! وبما أنك متصل بشبكة مقيّدة، لم نقم بتنزيله تلقائيًا."
   },
   "app.update-popup.changelog": {
     "message": "سجل التغيير"
@@ -3399,7 +3363,7 @@
     "message": "اضغط <shortcut>N</shortcut> لإنشاء نسخة سريع"
   },
   "app.welcome-screen.title": {
-    "message": "مرحبًا بك في مودرنث"
+    "message": "مرحبًا بك في Curserinth"
   },
   "app.world.server-modal.placeholder-address": {
     "message": "(example.modrinth.gg)"
@@ -3543,7 +3507,7 @@
     "message": "إلغاء ربط النسخة المُشاركة"
   },
   "installation-settings.unpublish-shared-instance.modal.admonition-body": {
-    "message": "سيؤدي هذا إلى حذف النسخة المُشاركة من خوادم Modrinth. سيتوقف الأشخاص الذين يستخدمونها على تطبيق Modrinth عن تلقي التحديثات، ولكن ستظل نسختك المحلية ومحتواها على هذا الجهاز."
+    "message": "سيؤدي هذا إلى حذف النسخة المُشاركة من خوادم Modrinth. سيتوقف الأشخاص الذين يستخدمونها على تطبيق Curserinth عن تلقي التحديثات، ولكن ستظل نسختك المحلية ومحتواها على هذا الجهاز."
   },
   "instance.action.create-shortcut": {
     "message": "إنشاء اختصار"

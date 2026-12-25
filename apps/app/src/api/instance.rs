@@ -216,6 +216,13 @@ pub enum InstanceLink {
         version_number: Option<String>,
         filename: Option<String>,
     },
+    CurseForgeModpack {
+        mod_id: u64,
+        file_id: u64,
+        name: Option<String>,
+        version_number: Option<String>,
+        filename: Option<String>,
+    },
     ModrinthHosting {
         server_id: String,
         instance_ids: Vec<String>,
@@ -405,6 +412,19 @@ impl InstanceLink {
                 version_number,
                 filename,
             }),
+            CoreInstanceLink::CurseForgeModpack {
+                mod_id,
+                file_id,
+                name,
+                version_number,
+                filename,
+            } => Some(Self::CurseForgeModpack {
+                mod_id,
+                file_id,
+                name,
+                version_number,
+                filename,
+            }),
             CoreInstanceLink::ModrinthHosting {
                 server_id,
                 instance_ids,
@@ -458,6 +478,19 @@ impl InstanceLink {
             } => Ok(CoreInstanceLink::ImportedModpack {
                 project_id,
                 version_id,
+                name,
+                version_number,
+                filename,
+            }),
+            Self::CurseForgeModpack {
+                mod_id,
+                file_id,
+                name,
+                version_number,
+                filename,
+            } => Ok(CoreInstanceLink::CurseForgeModpack {
+                mod_id,
+                file_id,
                 name,
                 version_number,
                 filename,

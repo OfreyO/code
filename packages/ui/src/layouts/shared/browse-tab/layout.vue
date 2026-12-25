@@ -284,6 +284,7 @@ function getProjectCardTags(result: Labrinth.Search.v3.ResultSearchProject, disp
 		<section v-else-if="ctx.offline?.value && ctx.totalHits.value === 0" class="offline">
 			{{ formatMessage(messages.offline) }}
 		</section>
+		<slot v-else-if="$slots.results" name="results" />
 		<section
 			v-else-if="
 				ctx.isServerType.value

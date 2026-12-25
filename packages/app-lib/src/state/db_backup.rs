@@ -171,7 +171,7 @@ async fn open_read_only_db(db_path: &Path) -> crate::Result<SqliteConnection> {
 }
 
 pub fn app_db_backup_dir() -> crate::Result<PathBuf> {
-    if let Some(path) = std::env::var_os("THESEUS_DB_BACKUP_DIR") {
+    if let Some(path) = std::env::var_os("CURSERINTH_DB_BACKUP_DIR") {
         return Ok(PathBuf::from(path));
     }
 
@@ -182,7 +182,7 @@ pub fn app_db_backup_dir() -> crate::Result<PathBuf> {
         ),
     )?;
 
-    Ok(base.join("Modrinth").join("Backups").join("app-db"))
+    Ok(base.join("Curserinth").join("Backups").join("app-db"))
 }
 
 async fn has_user_tables(conn: &mut SqliteConnection) -> crate::Result<bool> {

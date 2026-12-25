@@ -116,6 +116,13 @@ pub async fn create_modpack_instance(
     .await
 }
 
+pub async fn create_curseforge_modpack(
+    mod_id: u64,
+    file_id: u64,
+) -> crate::Result<InstallJobSnapshot> {
+    start(InstallRequest::CurseForgeModpack { mod_id, file_id }).await
+}
+
 pub async fn create_shared_instance(
     data: SharedInstanceInstallData,
 ) -> crate::Result<InstallJobSnapshot> {
@@ -888,6 +895,7 @@ async fn prepare_initial_instance(
             )
             .await?
         }
+        InstallRequest::CurseForgeModpack { .. } => {}
         InstallRequest::InstallExistingInstance { instance_id, .. }
         | InstallRequest::InstallPackToExistingInstance {
             instance_id, ..
@@ -926,6 +934,7 @@ async fn track_instance_created(
     let source = match request {
         InstallRequest::CreateInstance { .. } => "GenericCreate",
         InstallRequest::CreateModpackInstance { .. } => "GenericModpack",
+        InstallRequest::CurseForgeModpack { .. } => "GenericModpack",
         InstallRequest::CreateSharedInstance { .. } => "GenericShared",
         InstallRequest::ImportInstance { .. } => "GenericImport",
         InstallRequest::DuplicateInstance { .. } => "GenericDuplicate",
@@ -1351,6 +1360,19 @@ async fn run_request(
                     )
                     .await?;
                     Ok(Some(instance_id))
+                },
+            )
+            .await
+        }
+        InstallRequest::CurseForgeModpack { mod_id, file_id } => {
+            diagnostics::install_step(
+                job_id,
+                "install_curseforge_modpack",
+                || async move {
+                    crate::api::curseforge::modpack::install_modpack_in_job(
+                        job_id, mod_id, file_id, job_state, state,
+                    )
+                    .await
                 },
             )
             .await
@@ -1783,7 +1805,8 @@ async fn remove_existing_pack_content(
     match &metadata.link {
         InstanceLink::ModrinthModpack { .. }
         | InstanceLink::ServerProjectModpack { .. } => {}
-        InstanceLink::ImportedModpack { .. } => {
+        InstanceLink::ImportedModpack { .. }
+        | InstanceLink::CurseForgeModpack { .. } => {
             remove_pack_content_entries(instance_id, &metadata, state).await?;
             return Ok(HashSet::new());
         }
@@ -1948,13 +1971,14 @@ fn linked_modpack_project_id(link: &InstanceLink) -> Option<&str> {
             content_project_id: project_id,
             ..
         } => Some(project_id),
-        InstanceLink::ImportedModpack { project_id, .. }
-        | InstanceLink::SharedInstance {
+        InstanceLink::SharedInstance {
             modpack_project_id: project_id,
             ..
         } => project_id.as_deref(),
         InstanceLink::Unmanaged
         | InstanceLink::ServerProject { .. }
+        | InstanceLink::ImportedModpack { .. }
+        | InstanceLink::CurseForgeModpack { .. }
         | InstanceLink::ModrinthHosting { .. } => None,
     }
 }
@@ -2371,7 +2395,7 @@ async fn lock_instance(instance_id: &str, state: &State) -> crate::Result<()> {
     Ok(())
 }
 
-pub(super) async fn update_progress(
+pub(crate) async fn update_progress(
     job_id: Uuid,
     job_state: &mut InstallJobState,
     pool: &SqlitePool,
@@ -2456,7 +2480,10 @@ pub(super) async fn update_live_content_progress(
     }
 }
 
-fn set_instance_id(job_state: &mut InstallJobState, instance_id: String) {
+pub(crate) fn set_instance_id(
+    job_state: &mut InstallJobState,
+    instance_id: String,
+) {
     job_state.target = match &job_state.target {
         InstallTarget::ExistingInstance { .. } => {
             InstallTarget::ExistingInstance {
@@ -2487,7 +2514,7 @@ fn clear_deleted_new_instance_id(job_state: &mut InstallJobState) {
     }
 }
 
-fn set_display(
+pub(crate) fn set_display(
     job_state: &mut InstallJobState,
     title: String,
     icon: Option<String>,

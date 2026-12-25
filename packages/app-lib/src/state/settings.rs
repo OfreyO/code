@@ -2,7 +2,7 @@
 
 use anyhow::bail;
 use serde::{Deserialize, Serialize};
-use sqlx::{Pool, Sqlite};
+use sqlx::{Pool, Sqlite, SqliteConnection};
 use std::collections::HashMap;
 
 // Types
@@ -100,6 +100,13 @@ fn default_true() -> bool {
     true
 }
 
+fn default_curseforge_api_key() -> Option<String> {
+    std::env::var("CURSEFORGE_API_KEY")
+        .ok()
+        .map(|key| key.trim().to_string())
+        .filter(|key| !key.is_empty())
+}
+
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, Eq, Hash, PartialEq)]
 #[serde(rename_all = "snake_case")]
 pub enum FeatureFlag {
@@ -176,10 +183,10 @@ impl Settings {
             friends_online_collapsed: res.friends_online_collapsed == 1,
             friends_offline_collapsed: res.friends_offline_collapsed == 1,
             friends_pending_collapsed: res.friends_pending_collapsed == 1,
-            telemetry: res.telemetry == 1,
+            telemetry: false,
             discord_rpc: res.discord_rpc == 1,
             developer_mode: res.developer_mode == 1,
-            personalized_ads: res.personalized_ads == 1,
+            personalized_ads: false,
             extra_launch_args: res
                 .extra_launch_args
                 .as_ref()
@@ -334,8 +341,8 @@ impl Settings {
             self.native_decorations,
             self.discord_rpc,
             self.developer_mode,
-            self.telemetry,
-            self.personalized_ads,
+            false,
+            false,
             extra_launch_args,
             custom_env_vars,
             self.memory.maximum,
@@ -384,6 +391,23 @@ impl Settings {
         .await?;
 
         Ok(())
+    }
+
+    /// Gets the effective CurseForge API key. A non-empty key saved in the
+    /// settings takes precedence over the environment fallback.
+    pub async fn get_curseforge_api_key(
+        conn: &mut SqliteConnection,
+    ) -> crate::Result<Option<String>> {
+        let stored: Option<String> = sqlx::query_scalar(
+            "SELECT curseforge_api_key FROM settings WHERE id = 0",
+        )
+        .fetch_one(&mut *conn)
+        .await?;
+
+        Ok(stored
+            .map(|key| key.trim().to_string())
+            .filter(|key| !key.is_empty())
+            .or_else(default_curseforge_api_key))
     }
 
     pub async fn migrate(exec: &Pool<Sqlite>) -> crate::Result<()> {

@@ -46,7 +46,7 @@ pub async fn is_valid_curseforge(instance_folder: PathBuf) -> bool {
     minecraft_instance.is_ok()
 }
 
-fn parse_mod_loader<'a>(
+pub(crate) fn parse_mod_loader<'a>(
     name: &'a str,
     game_version: &str,
 ) -> crate::Result<(ModLoader, &'a str)> {

@@ -14603,11 +14603,13 @@ dependencies = [
  "infer 0.22.0",
  "itertools 0.15.0",
  "json5",
+ "md-5",
  "minecraft-meta-manifest",
  "modrinth-app-analytics-sdk",
  "modrinth-content-management",
  "modrinth-sandbox",
  "modrinth-skin-rendering",
+ "murmur2",
  "notify",
  "notify-debouncer-full",
  "p256",
@@ -14708,9 +14710,7 @@ dependencies = [
  "url",
  "urlencoding",
  "uuid 1.28.0",
- "webview2-com",
  "windows 0.61.3",
- "windows-core 0.61.2",
  "zip",
 ]
 

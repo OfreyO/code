@@ -34,6 +34,16 @@ pub enum InstanceLink {
         version_number: Option<String>,
         filename: Option<String>,
     },
+    /// A modpack installed from CurseForge. CurseForge project and file IDs
+    /// are not Modrinth identifiers and must never be resolved through the
+    /// Modrinth API.
+    CurseForgeModpack {
+        mod_id: u64,
+        file_id: u64,
+        name: Option<String>,
+        version_number: Option<String>,
+        filename: Option<String>,
+    },
     /// Modpack provenance installed by a shared instance. Remote membership,
     /// manager identity, and synchronization state belong to
     /// [`SharedInstanceAttachment`].

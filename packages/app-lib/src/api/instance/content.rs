@@ -78,6 +78,7 @@ pub async fn get_content_items(
         &state,
     )
     .await?;
+    crate::curseforge::content::decorate(instance_id, &mut items, &state).await?;
     super::synced_packs::decorate_content(instance_id, &mut items, &state)
         .await?;
     Ok(items)
@@ -86,7 +87,14 @@ pub async fn get_content_items(
 #[tracing::instrument]
 pub async fn refresh_content_updates(instance_id: &str) -> crate::Result<()> {
     let state = State::get().await?;
-    crate::state::refresh_content_updates(instance_id, &state).await
+    let (modrinth, curseforge) = tokio::join!(
+        crate::state::refresh_content_updates(instance_id, &state),
+        crate::curseforge::content::refresh(instance_id, &state),
+    );
+    if let Err(error) = curseforge {
+        tracing::warn!(%error, "Could not refresh CurseForge metadata");
+    }
+    modrinth
 }
 
 #[tracing::instrument]

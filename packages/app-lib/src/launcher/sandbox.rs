@@ -23,7 +23,8 @@ use uuid::Uuid;
 
 const THESEUS_MINECRAFT_LAUNCHER_MAIN_CLASS: &str =
     "com.modrinth.theseus.MinecraftLaunch";
-const SANDBOX_API_PORT: u16 = 28881;
+// Keep the fork separate from Modrinth’s local game service on 28881.
+const SANDBOX_API_PORT: u16 = 28882;
 
 static LOGIN_HANDLER: LazyLock<Arc<SimpleLoginHandler>> =
     LazyLock::new(Default::default);

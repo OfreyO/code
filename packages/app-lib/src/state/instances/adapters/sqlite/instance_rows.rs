@@ -137,13 +137,42 @@ impl TryFrom<InstanceLinkRow> for InstanceLink {
                     "hosting_active_instance_id",
                 )?,
             }),
-            "imported_modpack" => Ok(Self::ImportedModpack {
-                project_id: row.modrinth_project_id,
-                version_id: row.modrinth_version_id,
+            "curseforge_modpack" => Ok(Self::CurseForgeModpack {
+                mod_id: required_u64(
+                    row.modrinth_project_id,
+                    "curseforge_mod_id",
+                )?,
+                file_id: required_u64(
+                    row.modrinth_version_id,
+                    "curseforge_file_id",
+                )?,
                 name: row.imported_name,
                 version_number: row.imported_version_number,
                 filename: row.imported_filename,
             }),
+            "imported_modpack" => {
+                if let (Some(project_id), Some(version_id)) = (
+                    row.modrinth_project_id.as_deref(),
+                    row.modrinth_version_id.as_deref(),
+                ) && let (Ok(mod_id), Ok(file_id)) =
+                    (project_id.parse::<u64>(), version_id.parse::<u64>())
+                {
+                    return Ok(Self::CurseForgeModpack {
+                        mod_id,
+                        file_id,
+                        name: row.imported_name,
+                        version_number: row.imported_version_number,
+                        filename: row.imported_filename,
+                    });
+                }
+                Ok(Self::ImportedModpack {
+                    project_id: row.modrinth_project_id,
+                    version_id: row.modrinth_version_id,
+                    name: row.imported_name,
+                    version_number: row.imported_version_number,
+                    filename: row.imported_filename,
+                })
+            }
             "shared_instance" => Ok(Self::SharedInstance {
                 modpack_project_id: row.modrinth_project_id,
                 modpack_version_id: row.modrinth_version_id,
@@ -1731,6 +1760,26 @@ fn instance_link_columns(
             imported_version_number: version_number.clone(),
             imported_filename: filename.clone(),
         }),
+        InstanceLink::CurseForgeModpack {
+            mod_id,
+            file_id,
+            name,
+            version_number,
+            filename,
+        } => Ok(InstanceLinkColumns {
+            link_kind: "curseforge_modpack",
+            modrinth_project_id: Some(mod_id.to_string()),
+            modrinth_version_id: Some(file_id.to_string()),
+            server_project_id: None,
+            content_project_id: None,
+            content_version_id: None,
+            hosting_server_id: None,
+            hosting_instance_ids: None,
+            hosting_active_instance_id: None,
+            imported_name: name.clone(),
+            imported_version_number: version_number.clone(),
+            imported_filename: filename.clone(),
+        }),
         InstanceLink::SharedInstance {
             modpack_project_id,
             modpack_version_id,
@@ -1758,6 +1807,14 @@ fn required(value: Option<String>, column: &str) -> crate::Result<String> {
         ))
         .into(),
     )
+}
+
+fn required_u64(value: Option<String>, column: &str) -> crate::Result<u64> {
+    let value = required(value, column)?;
+    value.parse::<u64>().map_err(|_| {
+        ErrorKind::InputError(format!("invalid integer in column {column}"))
+            .into()
+    })
 }
 
 fn required_i64(value: Option<i64>, column: &str) -> crate::Result<i64> {

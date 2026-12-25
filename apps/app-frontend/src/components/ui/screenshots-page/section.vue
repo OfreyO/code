@@ -30,6 +30,9 @@ const props = withDefaults(
 		hideHeader: false,
 		editable: false,
 		startEditing: false,
+		maxTitleLength: undefined,
+		validateTitle: undefined,
+		onTitleChange: undefined,
 	},
 )
 

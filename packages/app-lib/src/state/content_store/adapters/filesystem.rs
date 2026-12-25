@@ -44,13 +44,7 @@ pub(crate) async fn writable_copy(
 
 async fn make_writable(destination: &Path) -> crate::Result<()> {
     let mut permissions = fs::metadata(destination).await?.permissions();
-    #[cfg(unix)]
-    {
-        use std::os::unix::fs::PermissionsExt;
-        permissions.set_mode(permissions.mode() | 0o200);
-    }
-    #[cfg(not(unix))]
-    permissions.set_readonly(false);
+    crate::util::io::enable_owner_write(&mut permissions);
     fs::set_permissions(destination, permissions).await?;
     Ok(())
 }
@@ -111,7 +105,7 @@ pub(crate) async fn remove_instance_file(path: &Path) -> crate::Result<()> {
                 .open(&path)?;
             let original = file.metadata()?.permissions();
             let mut writable = original.clone();
-            writable.set_readonly(false);
+            crate::util::io::enable_owner_write(&mut writable);
             file.set_permissions(writable)?;
             let removed = std::fs::remove_file(path);
             file.set_permissions(original)?;

@@ -131,21 +131,6 @@
   "app.action-bar.view-logs": {
     "message": "ログを表示"
   },
-  "app.ads-consent.accept": {
-    "message": "すべて受け入れる"
-  },
-  "app.ads-consent.body": {
-    "message": "Modrinthは広告収益によって運営され、クリエイターへの報酬もその収益から支払われています。当社のパートナーは、広告のパーソナライズや効果測定のために、アプリ内でCookieを保存・利用する場合があります。"
-  },
-  "app.ads-consent.manage": {
-    "message": "設定の管理"
-  },
-  "app.ads-consent.reject": {
-    "message": "すべて拒否する"
-  },
-  "app.ads-consent.title": {
-    "message": "プライバシーと広告がModrinthを支える仕組み"
-  },
   "app.appearance-settings.compact-mode.description": {
     "message": "ライブラリをコンパクトに表示します。"
   },
@@ -165,7 +150,7 @@
     "message": "ネームタグを非表示にする"
   },
   "app.appearance-settings.minimize-launcher.description": {
-    "message": "Minecraftを起動したときにModrinth Appを最小化します。"
+    "message": "Minecraftを起動したときにCurserinth Appを最小化します。"
   },
   "app.appearance-settings.minimize-launcher.title": {
     "message": "ランチャーを最小化"
@@ -222,7 +207,7 @@
     "message": "非表示にしたインスタンス"
   },
   "app.behavior-settings.refocus-on-game-close.description": {
-    "message": "Minecraftが終了したときに、Modrinth Appを前面に表示します。"
+    "message": "Minecraftが終了したときに、Curserinth Appを前面に表示します。"
   },
   "app.behavior-settings.refocus-on-game-close.title": {
     "message": "Minecraftが閉じられたときにアプリをフォーカスする"
@@ -534,7 +519,7 @@
     "message": "さっそく遊ぶ"
   },
   "app.hosting.update-required.description": {
-    "message": "Modrinth Hostingを利用するには、Modrinth Appを更新してください"
+    "message": "Modrinth Hostingを利用するには、Curserinth Appを更新してください"
   },
   "app.hosting.update-required.download": {
     "message": "ダウンロードして更新"
@@ -543,7 +528,7 @@
     "message": "ワクワクしているModrinth Bot"
   },
   "app.hosting.update-required.title": {
-    "message": "Modrinth Appの更新が必要です"
+    "message": "Curserinth Appの更新が必要です"
   },
   "app.install.phase.downloading_content": {
     "message": "コンテンツをダウンロード中"
@@ -642,7 +627,7 @@
     "message": "変更はまだ共有されていません"
   },
   "app.instance.admonitions.shared-instance.owner-update-body": {
-    "message": "この共有インスタンスは他のModrinth Appから更新がプッシュされました。管理を続けるにはここで最新の変更をダウンロードします。"
+    "message": "この共有インスタンスは他のCurserinth Appから更新がプッシュされました。管理を続けるにはここで最新の変更をダウンロードします。"
   },
   "app.instance.admonitions.shared-instance.owner-update-button": {
     "message": "アップデートをダウンロード"
@@ -1416,7 +1401,7 @@
     "message": "{count} 共有インスタンスを非公開にして終了"
   },
   "app.library.unpublish-shared-instance.modal.admonition-body": {
-    "message": "{count, plural, one {この共有インスタンスがModrinthのサーバーとあなたのライブラリから削除されます。Modrinthアプリでこのインスタンスを使っている人には更新が届かなくなります。} other {これらの共有インスタンスがModrinthのサーバーとあなたのライブラリから削除されます。Modrinthアプリでこれらのインスタンスを使っている人には更新が届かなくなります。}}"
+    "message": "{count, plural, one {この共有インスタンスがModrinthのサーバーとあなたのライブラリから削除されます。Curserinthアプリでこのインスタンスを使っている人には更新が届かなくなります。} other {これらの共有インスタンスがModrinthのサーバーとあなたのライブラリから削除されます。Curserinthアプリでこれらのインスタンスを使っている人には更新が届かなくなります。}}"
   },
   "app.library.unpublish-shared-instance.modal.admonition-header": {
     "message": "{count, plural, =1 {} other {#件の}}共有インスタンスの公開を取り消す"
@@ -1533,7 +1518,7 @@
     "message": "他のインストール環境からプッシュしました"
   },
   "app.modal.update-to-play.owner-description": {
-    "message": "これらの変更は、別のModrinthアプリのインストールからプッシュされました。このインストール環境での共有コンテンツへのプッシュされていない変更は置き換えられます。"
+    "message": "これらの変更は、別のCurserinthアプリのインストールからプッシュされました。このインストール環境での共有コンテンツへのプッシュされていない変更は置き換えられます。"
   },
   "app.modal.update-to-play.owner-header": {
     "message": "更新が利用可能"
@@ -1800,7 +1785,7 @@
     "message": "ZIPをエクスポート"
   },
   "app.screenshots.selection.global-export-filename": {
-    "message": "Modrinth screenshots.zip"
+    "message": "Curserinth screenshots.zip"
   },
   "app.screenshots.selection.instance-export-filename": {
     "message": "{instance} screenshots.zip"
@@ -1845,7 +1830,7 @@
     "message": "フレンドとサーバーを共有する"
   },
   "app.settings.app-version": {
-    "message": "Modrinth App {version}"
+    "message": "Curserinth App {version}"
   },
   "app.settings.default-instance-options.environment-variables.description": {
     "message": "インスタンス起動時に設定される環境変数"
@@ -2112,7 +2097,7 @@
     "message": "一部のインスタンスはこの設定を使用できません"
   },
   "app.settings.game-options.compatibility.reason.launcher-controlled": {
-    "message": "この設定はModrinthの起動設定によって管理されます。"
+    "message": "この設定はCurserinthの起動設定によって管理されます。"
   },
   "app.settings.game-options.custom-value.placeholder": {
     "message": "値を入力"
@@ -2954,11 +2939,8 @@
   "app.settings.operating-system.macos": {
     "message": "macOS"
   },
-  "app.settings.privacy.ads-consent.intro": {
-    "message": "Modrinthは広告収益によって運営され、クリエイターへの報酬もその収益から支払われています。当社のパートナーは、広告のパーソナライズや効果測定のために、アプリ内でCookieを保存・利用する場合があります。この機能は下のボタンから個別に拒否や許可または変更することができます。"
-  },
   "app.settings.privacy.discord-rich-presence.description": {
-    "message": "Discordの現在のプレイ中に Modrinth App を表示します。これはModによってインスタンスに追加されるRich Presenceには影響しません。適用にはアプリの再起動が必要です。"
+    "message": "Discordの現在のプレイ中に Curserinth App を表示します。これはModによってインスタンスに追加されるRich Presenceには影響しません。適用にはアプリの再起動が必要です。"
   },
   "app.settings.privacy.discord-rich-presence.title": {
     "message": "Discord Rich Presence"
@@ -2970,7 +2952,7 @@
     "message": "データ収集を許可"
   },
   "app.settings.privacy.telemetry.installation-id.description": {
-    "message": "インストール ID は、Modrinth アプリのこのコピーに対してランダムに生成された識別子です。名前、メールアドレス、またはアカウントにリンクされていません。"
+    "message": "インストール ID は、Curserinth アプリのこのコピーに対してランダムに生成された識別子です。名前、メールアドレス、またはアカウントにリンクされていません。"
   },
   "app.settings.privacy.telemetry.installation-id.title": {
     "message": "インストール ID"
@@ -3018,10 +3000,10 @@
     "message": "デフォルトに戻す"
   },
   "app.settings.resource-management.app-directory.description": {
-    "message": "Modrinth Appがインスタンスやその他のファイルを保存する場所になります。"
+    "message": "Curserinth Appがインスタンスやその他のファイルを保存する場所になります。"
   },
   "app.settings.resource-management.app-directory.modal.admonition-body": {
-    "message": "データの移動中はModrinthアプリを使用できません。しばらく時間がかかる場合があります。"
+    "message": "データの移動中はCurserinthアプリを使用できません。しばらく時間がかかる場合があります。"
   },
   "app.settings.resource-management.app-directory.modal.admonition-header": {
     "message": "すべてのファイルが移動されます"
@@ -3084,7 +3066,7 @@
     "message": "パスのコピーに失敗しました"
   },
   "app.settings.resource-management.app-directory.pending": {
-    "message": "次回Modrinth Appが開いたときに、アプリディレクトリは {path} に移動します。"
+    "message": "次回Curserinth Appが開いたときに、アプリディレクトリは {path} に移動します。"
   },
   "app.settings.resource-management.app-directory.title": {
     "message": "アプリのディレクトリ"
@@ -3339,7 +3321,7 @@
     "message": "これらの設定は他の場所で変更されました"
   },
   "app.settings.synced-options.game-settings.custom-empty": {
-    "message": "ModrinthがいずれかのインスタンスでModsによって追加された設定を見つけると、ここに表示されます。"
+    "message": "CurserinthがいずれかのインスタンスでModsによって追加された設定を見つけると、ここに表示されます。"
   },
   "app.settings.synced-options.game-settings.description": {
     "message": "ゲーム設定を複数のインスタンスで共通して使用できます。"
@@ -3508,24 +3490,6 @@
   },
   "app.settings.troubleshooting.clear-cache.confirm.title": {
     "message": "アプリのキャッシュを消去しますか？"
-  },
-  "app.settings.troubleshooting.report-ad.copied": {
-    "message": "コピーしました"
-  },
-  "app.settings.troubleshooting.report-ad.copy": {
-    "message": "広告の詳細をコピー"
-  },
-  "app.settings.troubleshooting.report-ad.description": {
-    "message": "不適切または不適切な広告が表示されていますか？表示中にその詳細をコピーし、 <support>Modrinth Support</support>に送信してください。 私たちはそれを確認し削除いたします。"
-  },
-  "app.settings.troubleshooting.report-ad.no-ad.text": {
-    "message": "広告が読み込まれるのを待ち、もう一度やり直してください。"
-  },
-  "app.settings.troubleshooting.report-ad.no-ad.title": {
-    "message": "広告が見つかりません"
-  },
-  "app.settings.troubleshooting.report-ad.title": {
-    "message": "広告を報告"
   },
   "app.shared-instance-publish.preparing": {
     "message": "アップデートを準備中…"
@@ -3726,10 +3690,10 @@
     "message": "アプリディレクトリを移動しています…"
   },
   "app.survey.body": {
-    "message": "Modrinth App の使用感についての簡単なアンケートにご協力いただけますか？"
+    "message": "Curserinth App の使用感についての簡単なアンケートにご協力いただけますか？"
   },
   "app.survey.footer": {
-    "message": "このフィードバックはModrinthチームに直接届けられ、今後のアップデートの改善に役立てられます！"
+    "message": "このフィードバックはCurserinthチームに直接届けられ、今後のアップデートの改善に役立てられます！"
   },
   "app.survey.no-thanks": {
     "message": "結構です"
@@ -3738,7 +3702,7 @@
     "message": "アンケートに回答"
   },
   "app.survey.title": {
-    "message": "Modrinthユーザーのみなさん、こんにちは！"
+    "message": "Curserinthユーザーのみなさん、こんにちは！"
   },
   "app.sync-instances-update.choose-source.data-packs": {
     "message": "データパックをコピーするインスタンスを選択します。 この履歴は最初の同期にのみ使用され、後で任意のインスタンスから編集できます。"
@@ -3825,13 +3789,13 @@
     "message": "同期されたリソースパック"
   },
   "app.update-popup.body.download-complete": {
-    "message": "Modrinth App v{version} のダウンロードが完了しました。今すぐ更新するには再読み込みするか、Modrinth Appを閉じる際に自動更新されます。"
+    "message": "Curserinth App v{version} のダウンロードが完了しました。今すぐ更新するには再読み込みするか、Curserinth Appを閉じる際に自動更新されます。"
   },
   "app.update-popup.body.linux": {
-    "message": "Modrinth App v{version} が利用可能です。最新の機能と修正プログラムを入手するには、パッケージマネージャーを使用して更新してください！"
+    "message": "Curserinth App v{version} が利用可能です。最新の機能と修正プログラムを入手するには、パッケージマネージャーを使用して更新してください！"
   },
   "app.update-popup.body.metered": {
-    "message": "Modrinth App v{version} が利用可能になりました！お使いのネットワークが従量制のため、自動ダウンロードは行っておりません。"
+    "message": "Curserinth App v{version} が利用可能になりました！お使いのネットワークが従量制のため、自動ダウンロードは行っておりません。"
   },
   "app.update-popup.changelog": {
     "message": "更新履歴"
@@ -3882,7 +3846,7 @@
     "message": "スキップ"
   },
   "app.welcome-screen.title": {
-    "message": "Modrinthへようこそ"
+    "message": "Curserinthへようこそ"
   },
   "app.world.server-modal.placeholder-address": {
     "message": "example.modrinth.gg"
@@ -4098,7 +4062,7 @@
     "message": "共有インスタンスのリンクを解除"
   },
   "installation-settings.unpublish-shared-instance.modal.admonition-body": {
-    "message": "Modrinthのサーバーからこの共有インスタンスを削除します。Modrinthアプリでこれを使用しているユーザーへのアップデート配信は停止しますが、ローカルのインスタンスとそのコンテンツはこのデバイスに残ります。"
+    "message": "Modrinthのサーバーからこの共有インスタンスを削除します。Curserinthアプリでこれを使用しているユーザーへのアップデート配信は停止しますが、ローカルのインスタンスとそのコンテンツはこのデバイスに残ります。"
   },
   "instance.action.create-shortcut": {
     "message": "ショートカットを作成"
@@ -4551,7 +4515,7 @@
     "message": "ネットワークエラー"
   },
   "instance.shared-instance.owner-behind.text": {
-    "message": "別のModrinthアプリから新しいバージョンがプッシュされました。ダウンロードしてからもう一度お試しください。"
+    "message": "別のCurserinthアプリから新しいバージョンがプッシュされました。ダウンロードしてからもう一度お試しください。"
   },
   "instance.shared-instance.owner-behind.title": {
     "message": "更新をプッシュできませんでした"

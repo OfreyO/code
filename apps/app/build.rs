@@ -63,6 +63,24 @@ fn main() {
                     ),
             )
             .plugin(
+                "curseforge",
+                InlinedPlugin::new()
+                    .commands(&[
+                        "curseforge_has_api_key",
+                        "curseforge_set_api_key",
+                        "curseforge_search_mods",
+                        "curseforge_get_mod",
+                        "curseforge_get_mod_files",
+                        "curseforge_get_mod_file",
+                        "curseforge_get_categories",
+                        "curseforge_install_mod",
+                        "curseforge_install_modpack",
+                    ])
+                    .default_permission(
+                        DefaultPermissionRule::AllowAllCommands,
+                    ),
+            )
+            .plugin(
                 "jre",
                 InlinedPlugin::new()
                     .commands(&[
@@ -346,7 +364,6 @@ fn main() {
                         "cancel_directory_change",
                         "default_app_directory",
                         "settings_sandbox_unavailable_reason",
-                        "reset_analytics_installation_id",
                     ])
                     .default_permission(
                         DefaultPermissionRule::AllowAllCommands,
@@ -413,29 +430,6 @@ fn main() {
                         "get_opening_command",
                         "get_image_thumbnail",
                         "cache_remote_icon",
-                    ])
-                    .default_permission(
-                        DefaultPermissionRule::AllowAllCommands,
-                    ),
-            )
-            .plugin(
-                "ads",
-                InlinedPlugin::new()
-                    .commands(&[
-                        "init_ads_window",
-                        "hide_ads_window",
-                        "update_ads_window_hold",
-                        "show_ads_consent_ui",
-                        "expand_ads_consent_webview",
-                        "open_ads_consent_preferences",
-                        "finish_ads_consent_flow",
-                        "should_show_ads_consent_popup",
-                        "perform_ads_consent_action",
-                        "record_ads_click",
-                        "open_link",
-                        "get_ads_personalization",
-                        "get_ads_debug_state",
-                        "report_ads_debug_state",
                     ])
                     .default_permission(
                         DefaultPermissionRule::AllowAllCommands,

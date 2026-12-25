@@ -17,7 +17,7 @@
 							: formatMessage(commonMessages.installButton)
 					"
 					type="quiet"
-					color="green"
+					color="brand"
 					:label="
 						serverSelectedVersionId === version.id
 							? formatMessage(commonMessages.selectedLabel)
@@ -43,7 +43,7 @@
 								: formatMessage(messages.alreadyInstalled)
 					"
 					type="quiet"
-					:color="installed && version.id === installedVersion ? undefined : 'green'"
+					:color="installed && version.id === installedVersion ? undefined : 'brand'"
 					:label="
 						!installed
 							? formatMessage(commonMessages.installButton)

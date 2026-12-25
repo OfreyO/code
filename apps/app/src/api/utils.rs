@@ -252,7 +252,6 @@ pub async fn handle_command(command: String) -> Result<()> {
         return Ok(());
     }
 
-    tracing::info!("handle command: {command}");
     Ok(theseus::handler::parse_and_emit_command(&command).await?)
 }
 
@@ -262,7 +261,6 @@ async fn opening_command(command: &str) -> Result<Option<CommandPayload>> {
         return Ok(None);
     }
 
-    tracing::info!("opening command {command}");
     Ok(Some(handler::parse_command(&command).await?))
 }
 

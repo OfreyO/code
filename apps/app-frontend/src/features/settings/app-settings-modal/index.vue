@@ -5,9 +5,9 @@ import {
 	EyeOffIcon,
 	GaugeIcon,
 	HeartHandshakeIcon,
+	KeyIcon,
 	LanguagesIcon,
 	LightBulbIcon,
-	ModrinthIcon,
 	PaintbrushIcon,
 	RefreshCwIcon,
 	Settings2Icon,
@@ -32,10 +32,12 @@ import { getVersion } from '@tauri-apps/api/app'
 import { platform as getOsPlatform, version as getOsVersion } from '@tauri-apps/plugin-os'
 import { computed, ref } from 'vue'
 
+import CurserinthLogo from '@/components/branding/CurserinthLogo.vue'
 import { useAppSettings } from '@/composables/use-app-settings.ts'
 import PrivacySettings from '@/features/settings/account/privacy-settings.vue'
 import ProfileSettings from '@/features/settings/account/profile-settings.vue'
 import SocialSettings from '@/features/settings/account/social-settings.vue'
+import CurseForgeSettings from '@/features/settings/curseforge/curseforge-settings.vue'
 import AppearanceSettings from '@/features/settings/display/appearance-settings.vue'
 import BehaviorSettings from '@/features/settings/display/behavior-settings.vue'
 import FeatureFlagSettings from '@/features/settings/display/feature-flag-settings.vue'
@@ -209,6 +211,15 @@ const tabs = [
 	},
 	{
 		name: defineMessage({
+			id: 'app.settings.tabs.curseforge',
+			defaultMessage: 'CurseForge',
+		}),
+		category: tabCategories.system,
+		icon: KeyIcon,
+		content: CurseForgeSettings,
+	},
+	{
+		name: defineMessage({
 			id: 'app.settings.tabs.troubleshooting',
 			defaultMessage: 'Troubleshooting',
 		}),
@@ -230,6 +241,7 @@ function close(): boolean {
 
 provideAppSettingsModal({
 	close,
+	showCurseForgeSettings,
 })
 
 function show() {
@@ -239,6 +251,11 @@ function show() {
 function showProfile(): void {
 	const profileTabIndex = availableTabs.value.findIndex((tab) => tab.content === ProfileSettings)
 	modal.value?.show(undefined, profileTabIndex >= 0 ? profileTabIndex : undefined)
+}
+
+function showCurseForgeSettings(): void {
+	const tabIndex = availableTabs.value.findIndex((tab) => tab.content === CurseForgeSettings)
+	modal.value?.show(undefined, tabIndex >= 0 ? tabIndex : undefined)
 }
 
 function showFeatureFlags(): void {
@@ -266,7 +283,14 @@ function showInstanceDefaults(tab: InstanceDefaultsTab): void {
 	modal.value?.show(undefined, tabIndex >= 0 ? tabIndex : undefined)
 }
 
-defineExpose({ show, showProfile, showFeatureFlags, showSyncedOptions, showInstanceDefaults })
+defineExpose({
+	show,
+	showProfile,
+	showCurseForgeSettings,
+	showFeatureFlags,
+	showSyncedOptions,
+	showInstanceDefaults,
+})
 
 const { progress, version: downloadingVersion } = injectAppUpdateDownloadProgress()
 
@@ -323,7 +347,7 @@ const messages = defineMessages({
 	},
 	appVersion: {
 		id: 'app.settings.app-version',
-		defaultMessage: 'Modrinth App {version}',
+		defaultMessage: 'Curserinth {version}',
 	},
 	macos: {
 		id: 'app.settings.operating-system.macos',
@@ -363,7 +387,7 @@ const messages = defineMessages({
 						}"
 						@click="devModeCount"
 					>
-						<ModrinthIcon aria-hidden="true" class="w-6 h-6" />
+						<CurserinthLogo compact aria-hidden="true" class="h-6 w-6" />
 					</button>
 					<div v-if="appInfo" class="max-w-[200px]">
 						<p class="m-0">

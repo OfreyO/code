@@ -362,7 +362,7 @@ pub(crate) async fn remove_file(
     #[cfg(windows)]
     if metadata.is_file() && metadata.permissions().readonly() {
         let mut permissions = metadata.permissions();
-        permissions.set_readonly(false);
+        crate::util::io::enable_owner_write(&mut permissions);
         tokio::fs::set_permissions(path, permissions).await?;
     }
     tokio::fs::remove_file(path).await?;

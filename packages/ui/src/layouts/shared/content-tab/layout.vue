@@ -72,6 +72,7 @@ const props = withDefaults(
 	}>(),
 	{
 		bottomPadding: true,
+		highlightedItemId: undefined,
 	},
 )
 
@@ -848,7 +849,9 @@ async function openUpdateAll(items: ContentItem[]) {
 	if (requestId !== updateAllRequestId) return
 	updateAllModal.value?.show()
 
-	const recommendedPromise = loadRecommendedUpdateVersions(candidates)
+	const recommendedPromise = loadRecommendedUpdateVersions(
+		candidates.filter((item) => !ctx.externalUpdates?.matches(item.project!.id)),
+	)
 	const projectVersions = new Map<string, Labrinth.Versions.v2.Version[]>()
 	let failedToLoadVersions = false
 	const projectIds = [...new Set(candidates.map((item) => item.project!.id))]
@@ -856,6 +859,10 @@ async function openUpdateAll(items: ContentItem[]) {
 		await Promise.all(
 			batch.map(async (projectId) => {
 				try {
+					if (ctx.externalUpdates?.matches(projectId)) {
+						projectVersions.set(projectId, await ctx.externalUpdates.versions(projectId))
+						return
+					}
 					const versions = await queryClient.fetchQuery({
 						queryKey: ['labrinth', 'versions', 'v2', projectId],
 						queryFn: () =>

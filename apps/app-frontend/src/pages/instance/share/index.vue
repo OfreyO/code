@@ -288,16 +288,18 @@ const showMembersTable = computed(
 			!sharedInstanceUnavailable.value &&
 			!sharedInstanceActionsLocked.value),
 )
+const importedModpackLink = computed(() => {
+	const link = instance.value.link
+	return link?.type === 'imported_modpack' || link?.type === 'curseforge_modpack' ? link : null
+})
 const requiresUnlink = computed(
 	() =>
-		instance.value.link?.type === 'imported_modpack' &&
+		!!importedModpackLink.value &&
 		!instance.value.shared_instance &&
 		!importedModpackUnlinked.value,
 )
-const importedModpackBackupTip = computed(() =>
-	instance.value.link?.type === 'imported_modpack'
-		? (instance.value.link.name ?? instance.value.link.filename ?? undefined)
-		: undefined,
+const importedModpackBackupTip = computed(
+	() => importedModpackLink.value?.name ?? importedModpackLink.value?.filename ?? undefined,
 )
 
 const messages = defineMessages({

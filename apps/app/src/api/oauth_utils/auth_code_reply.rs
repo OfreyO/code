@@ -113,7 +113,7 @@ pub fn cancel_pending_auth() {
     }
 }
 
-/// delivers a `modrinth://auth` callback to the in-flight protocol 2 sign-in.
+/// delivers a `curserinth://auth` callback to the in-flight protocol 2 sign-in.
 /// returns false when no sign-in is waiting on this nonce
 pub fn submit_deeplink(code: String, nonce: &str) -> bool {
     if code.len() > MAX_AUTH_PARAM_LEN || nonce.len() > MAX_AUTH_PARAM_LEN {
@@ -133,7 +133,9 @@ pub fn submit_deeplink(code: String, nonce: &str) -> bool {
 
 pub fn parse_auth_deeplink(command: &str) -> Option<(String, String)> {
     let url = Url::parse(command.trim()).ok()?;
-    if url.scheme() != "modrinth" || url.host_str() != Some("auth") {
+    if !matches!(url.scheme(), "curserinth" | "modrinth")
+        || url.host_str() != Some("auth")
+    {
         return None;
     }
 
@@ -149,8 +151,9 @@ fn parse_callback_query(query: &str) -> Option<(String, String)> {
         }
 
         match key.as_ref() {
-            "code" => code = Some(value.into_owned()),
-            "nonce" => nonce = Some(value.into_owned()),
+            "code" if code.is_none() => code = Some(value.into_owned()),
+            "nonce" if nonce.is_none() => nonce = Some(value.into_owned()),
+            "code" | "nonce" => return None,
             _ => {}
         }
     }

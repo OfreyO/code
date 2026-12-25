@@ -76,9 +76,6 @@ fn pack_version_id(metadata: &InstanceMetadata) -> Option<&str> {
         InstanceLink::ServerProjectModpack {
             content_version_id, ..
         } => Some(content_version_id),
-        InstanceLink::ImportedModpack { version_id, .. } => {
-            version_id.as_deref()
-        }
         InstanceLink::SharedInstance {
             modpack_version_id, ..
         } => modpack_version_id.as_deref(),

@@ -1,5 +1,5 @@
 use crate::prelude::Credentials;
-use crate::state::ModrinthCredentials;
+use crate::state::{ModrinthCredentials, Settings};
 use regex::bytes::{Captures, Regex};
 use serde::Serialize;
 use sqlx::sqlite::{SqliteConnectOptions, SqliteJournalMode};
@@ -56,6 +56,10 @@ pub(crate) struct Redactor(Vec<(Vec<u8>, Vec<u8>)>);
 impl Redactor {
     pub(crate) async fn load(pool: &SqlitePool) -> crate::Result<Self> {
         let mut replacements = Vec::new();
+        if let Some(key) = curseforge_key(pool).await? {
+            replacements
+                .push((key.into_bytes(), b"{CURSEFORGE_API_KEY}".to_vec()));
+        }
         for credentials in ModrinthCredentials::get_all(pool).await? {
             replacements.push((
                 credentials.session.into_bytes(),
@@ -133,6 +137,9 @@ pub(crate) async fn scrub_database_snapshot(path: &Path) -> crate::Result<()> {
     sqlx::query!("UPDATE modrinth_users SET session_id = ''")
         .execute(&mut connection)
         .await?;
+    sqlx::query("UPDATE settings SET curseforge_api_key = NULL")
+        .execute(&mut connection)
+        .await?;
     sqlx::query!("VACUUM").execute(&mut connection).await?;
     connection.close().await?;
     Ok(())
@@ -154,9 +161,18 @@ pub(crate) async fn censor_support_text(
         replace_nonempty(&mut text, &token, "{MINECRAFT_TOKEN}");
     }
 
+    if let Some(key) = curseforge_key(pool).await? {
+        replace_nonempty(&mut text, &key, "{CURSEFORGE_API_KEY}");
+    }
+
     text = censor_log_text(text);
 
     Ok(text)
+}
+
+async fn curseforge_key(pool: &SqlitePool) -> crate::Result<Option<String>> {
+    let mut conn = pool.acquire().await?;
+    Settings::get_curseforge_api_key(&mut conn).await
 }
 
 async fn minecraft_tokens(
@@ -339,6 +355,35 @@ fn censor_log_text(text: String) -> String {
 #[cfg(test)]
 mod tests {
     use super::censor_log_text;
+
+    #[tokio::test]
+    async fn isolation_tests_scrub_curseforge_key() {
+        use sqlx::{Connection, SqliteConnection};
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("export.db");
+        let mut conn = SqliteConnection::connect_with(
+            &sqlx::sqlite::SqliteConnectOptions::new()
+                .filename(&path)
+                .create_if_missing(true),
+        )
+        .await
+        .unwrap();
+        sqlx::raw_sql(
+            "CREATE TABLE settings(curseforge_api_key TEXT);
+            INSERT INTO settings VALUES ('example-private-value');
+            CREATE TABLE minecraft_users(access_token TEXT, refresh_token TEXT);
+            CREATE TABLE minecraft_device_tokens(id INTEGER);
+            CREATE TABLE modrinth_users(session_id TEXT);",
+        )
+        .execute(&mut conn)
+        .await
+        .unwrap();
+        conn.close().await.unwrap();
+        super::scrub_database_snapshot(&path).await.unwrap();
+        let bytes = std::fs::read(path).unwrap();
+        let secret = b"example-private-value";
+        assert!(!bytes.windows(secret.len()).any(|part| part == secret));
+    }
 
     fn censor(text: &str) -> String {
         censor_log_text(text.to_string())

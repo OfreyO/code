@@ -131,21 +131,6 @@
   "app.action-bar.view-logs": {
     "message": "Zobrazit logy"
   },
-  "app.ads-consent.accept": {
-    "message": "Přijmout vše"
-  },
-  "app.ads-consent.body": {
-    "message": "Reklamy umožňují Modrint a vyplatí finanční prostředky partnerům. Naši partneři mohou ukládat nebo přistupovat k cookies v aplikaci, aby přizpůsobili reklamy a změřili výkon."
-  },
-  "app.ads-consent.manage": {
-    "message": "Spravovat preference"
-  },
-  "app.ads-consent.reject": {
-    "message": "Odmítnout vše"
-  },
-  "app.ads-consent.title": {
-    "message": "Vaše soukromí a způsob, jakým reklamy podporují Modrinth"
-  },
   "app.appearance-settings.compact-mode.description": {
     "message": "Zobrazit instanční knihovny v kompaktních řádcích."
   },
@@ -165,7 +150,7 @@
     "message": "Skrýt jmenovku"
   },
   "app.appearance-settings.minimize-launcher.description": {
-    "message": "Minimalizovat Modrinth aplikaci při spuštění Minecraftu."
+    "message": "Minimalizovat Curserinth aplikaci při spuštění Minecraftu."
   },
   "app.appearance-settings.minimize-launcher.title": {
     "message": "Minimalizovat aplikaci"
@@ -222,7 +207,7 @@
     "message": "Skryté príležitosti"
   },
   "app.behavior-settings.refocus-on-game-close.description": {
-    "message": "Zobrazit Modrinth App na popředí po opuštění Minecraftu."
+    "message": "Zobrazit Curserinth App na popředí po opuštění Minecraftu."
   },
   "app.behavior-settings.refocus-on-game-close.title": {
     "message": "Přenést aplikaci na popředí po opuštění Minecraftu"
@@ -534,7 +519,7 @@
     "message": "Nedávno hrané"
   },
   "app.hosting.update-required.description": {
-    "message": "Musíte aktualizovat Modrinth Hosting přes Modrinth App"
+    "message": "Musíte aktualizovat Modrinth Hosting přes Curserinth App"
   },
   "app.hosting.update-required.download": {
     "message": "Stáhnout novou aktualizaci"
@@ -543,7 +528,7 @@
     "message": "Nadšený Modrinth Bot"
   },
   "app.hosting.update-required.title": {
-    "message": "Modrinth App potřebuje být aktualizovaná"
+    "message": "Curserinth App potřebuje být aktualizovaná"
   },
   "app.install.phase.downloading_content": {
     "message": "Stahování obsahu"
@@ -642,7 +627,7 @@
     "message": "Vaše změny ještě nebyly sdíleny"
   },
   "app.instance.admonitions.shared-instance.owner-update-body": {
-    "message": "Odeslali jste aktualizaci do této sdílené instance z jiné instalace Modrinth aplikace. Stáhněte si nejnovější změny, abyste ji mohli nadále spravovat zde."
+    "message": "Odeslali jste aktualizaci do této sdílené instance z jiné instalace Curserinth aplikace. Stáhněte si nejnovější změny, abyste ji mohli nadále spravovat zde."
   },
   "app.instance.admonitions.shared-instance.owner-update-button": {
     "message": "Stáhnout aktualizaci"
@@ -1413,7 +1398,7 @@
     "message": "Zrušit zveřejnění a ponechat {count} sdílených instancí"
   },
   "app.library.unpublish-shared-instance.modal.admonition-body": {
-    "message": "{count, plural, one {Odstraní sdílenou instanci ze serverů Modrinth. Lidé, kteří jej používají v Modrinth aplikaci, přestanou dostávat aktualizace, a budou odstraněni z vaší knihovny.} few {Odstraní tyto sdílené instance ze serverů Modrinthu. Lidé, kteří je používají v Modrinth aplikaci, přestanou dostávat aktualizace, a budou odstraněni z vaší knihovny.} many {Odstraní tyto sdílené instance ze serverů Modrinthu. Lidé, kteří je používají v Modrinth aplikaci, přestanou dostávat aktualizace, a budou odstraněni z vaší knihovny.} other {Odstraní tyto sdílené instance ze serverů Modrinthu. Lidé, kteří je používají v Modrinth aplikaci, přestanou dostávat aktualizace, a budou odstraněni z vaší knihovny.}}"
+    "message": "{count, plural, one {Odstraní sdílenou instanci ze serverů Modrinth. Lidé, kteří jej používají v Curserinth aplikaci, přestanou dostávat aktualizace, a budou odstraněni z vaší knihovny.} few {Odstraní tyto sdílené instance ze serverů Modrinthu. Lidé, kteří je používají v Curserinth aplikaci, přestanou dostávat aktualizace, a budou odstraněni z vaší knihovny.} many {Odstraní tyto sdílené instance ze serverů Modrinthu. Lidé, kteří je používají v Curserinth aplikaci, přestanou dostávat aktualizace, a budou odstraněni z vaší knihovny.} other {Odstraní tyto sdílené instance ze serverů Modrinthu. Lidé, kteří je používají v Curserinth aplikaci, přestanou dostávat aktualizace, a budou odstraněni z vaší knihovny.}}"
   },
   "app.library.unpublish-shared-instance.modal.admonition-header": {
     "message": "{count, plural, one {Zrušení zveřejnění sdílené instance} other {Zrušení zveřejnění # sdílených instancí}}"
@@ -1530,7 +1515,7 @@
     "message": "Odesláno z jiné instalace"
   },
   "app.modal.update-to-play.owner-description": {
-    "message": "Tyto změny byly odeslány z jiné instalace Modrinth App. Neodeslané změny sdíleného obsahu v této instalaci budou nahrazeny."
+    "message": "Tyto změny byly odeslány z jiné instalace Curserinth App. Neodeslané změny sdíleného obsahu v této instalaci budou nahrazeny."
   },
   "app.modal.update-to-play.owner-header": {
     "message": "Aktualizace jsou k dispozici"
@@ -1797,7 +1782,7 @@
     "message": "Exportovat ZIP"
   },
   "app.screenshots.selection.global-export-filename": {
-    "message": "Modrinth screenshots.zip"
+    "message": "Curserinth screenshots.zip"
   },
   "app.screenshots.selection.instance-export-filename": {
     "message": "{instance} screenshots.zip"
@@ -1842,7 +1827,7 @@
     "message": "Sdílet servery s přáteli"
   },
   "app.settings.app-version": {
-    "message": "Modrinth App {version}"
+    "message": "Curserinth App {version}"
   },
   "app.settings.default-instance-options.environment-variables.description": {
     "message": "Nastavení proměnného prostředí při spuštění instance."
@@ -2109,7 +2094,7 @@
     "message": "Některé z vašich instancí nemohou použít toto nastavení"
   },
   "app.settings.game-options.compatibility.reason.launcher-controlled": {
-    "message": "Toto nastavení se řídí nastavením spouštění v Modrinthu."
+    "message": "Toto nastavení se řídí nastavením spouštění v Curserinthu."
   },
   "app.settings.game-options.custom-value.placeholder": {
     "message": "Vložte hodnotu"
@@ -2951,11 +2936,8 @@
   "app.settings.operating-system.macos": {
     "message": "macOS"
   },
-  "app.settings.privacy.ads-consent.intro": {
-    "message": "Reklamy umožňují provoz Modrinthu a vyplácí tvůrce. Naši partneři mohou ukládat či přistupovat k vašim cookies z důvodu personalizace reklam a měření výkonu. Můžete se odhlásit či upravit svoje preference níže."
-  },
   "app.settings.privacy.discord-rich-presence.description": {
-    "message": "Zobrazit Modrinth aplikaci jako vaši aktuální aktivitu na Discordu. Nemá vliv na Rich Presence přidaný módy. Vyžaduje restart aplikace."
+    "message": "Zobrazit Curserinth aplikaci jako vaši aktuální aktivitu na Discordu. Nemá vliv na Rich Presence přidaný módy. Vyžaduje restart aplikace."
   },
   "app.settings.privacy.discord-rich-presence.title": {
     "message": "Discord Rich Presence"
@@ -2967,7 +2949,7 @@
     "message": "Povolit telemetrii"
   },
   "app.settings.privacy.telemetry.installation-id.description": {
-    "message": "ID instalace je náhodně vygenerovaný identifikátor této instalace aplikace Modrinth. Není spojeno s vaším jménem, e-mailovou adresou ani účtem."
+    "message": "ID instalace je náhodně vygenerovaný identifikátor této instalace aplikace Curserinth. Není spojeno s vaším jménem, e-mailovou adresou ani účtem."
   },
   "app.settings.privacy.telemetry.installation-id.title": {
     "message": "ID instalace"
@@ -3015,10 +2997,10 @@
     "message": "Změnit na výchozí"
   },
   "app.settings.resource-management.app-directory.description": {
-    "message": "Kde Modrinth App ukládá instalace a další soubory."
+    "message": "Kde Curserinth App ukládá instalace a další soubory."
   },
   "app.settings.resource-management.app-directory.modal.admonition-body": {
-    "message": "Kde Modrinth App ukládá instalace a další soubory."
+    "message": "Kde Curserinth App ukládá instalace a další soubory."
   },
   "app.settings.resource-management.app-directory.modal.admonition-header": {
     "message": ""
@@ -3081,7 +3063,7 @@
     "message": "Nepodařilo se zkopírovat cestu"
   },
   "app.settings.resource-management.app-directory.pending": {
-    "message": "Adresář této aplikacy se přesnue do {path} při dalším spuštění Modrinth Aplikace."
+    "message": "Adresář této aplikacy se přesnue do {path} při dalším spuštění Curserinth Aplikace."
   },
   "app.settings.resource-management.app-directory.title": {
     "message": "Složka aplikace"
@@ -3204,7 +3186,7 @@
     "message": "Tato nastavení se změnila jinde"
   },
   "app.settings.synced-options.game-settings.custom-empty": {
-    "message": "Nastavení přidaná mody se objeví zde poté, co je Modrinth v jedné z vašich instancí najde."
+    "message": "Nastavení přidaná mody se objeví zde poté, co je Curserinth v jedné z vašich instancí najde."
   },
   "app.settings.synced-options.game-settings.description": {
     "message": "Používejte stejné možnosti hry ve vašich instancích."
@@ -3399,10 +3381,10 @@
     "message": "Výběr skinu"
   },
   "app.survey.body": {
-    "message": "Mohli byste prosím odpovědět na pár otázek ohledně vašich zkušeností s Modrinth App?"
+    "message": "Mohli byste prosím odpovědět na pár otázek ohledně vašich zkušeností s Curserinth App?"
   },
   "app.survey.footer": {
-    "message": "Tato zpětná vazba půjde přímo k týmu Modrinthu a pomůže při budoucích aktualizacích!"
+    "message": "Tato zpětná vazba půjde přímo k týmu Curserinthu a pomůže při budoucích aktualizacích!"
   },
   "app.survey.no-thanks": {
     "message": "Ne, děkuji"
@@ -3411,16 +3393,16 @@
     "message": "Zapoj se do ankety"
   },
   "app.survey.title": {
-    "message": "Ahoj Modrinth uživateli!"
+    "message": "Ahoj Curserinth uživateli!"
   },
   "app.update-popup.body.download-complete": {
-    "message": "Stahování Modrinth App v{version} bylo dokončeno. Aktualizujte ji znovunačtením nebo se automaticky aktualizuje po zavření."
+    "message": "Stahování Curserinth App v{version} bylo dokončeno. Aktualizujte ji znovunačtením nebo se automaticky aktualizuje po zavření."
   },
   "app.update-popup.body.linux": {
-    "message": "Modrinth App v{version} je k dispozici. Aktualizujte ji pomocí svého správce balíčků, abyste získali nejnovější funkce a opravy!"
+    "message": "Curserinth App v{version} je k dispozici. Aktualizujte ji pomocí svého správce balíčků, abyste získali nejnovější funkce a opravy!"
   },
   "app.update-popup.body.metered": {
-    "message": "Modrinth App v{version} je nyní k dispozici! Protože jste v měřené síti, nebyla stažena automaticky."
+    "message": "Curserinth App v{version} je nyní k dispozici! Protože jste v měřené síti, nebyla stažena automaticky."
   },
   "app.update-popup.changelog": {
     "message": "Seznam změn"
@@ -3465,7 +3447,7 @@
     "message": "Stiskněte <shortcut>N</shortcut> pro rychlé vytvoření instance"
   },
   "app.welcome-screen.title": {
-    "message": "Vítejte v Modrinthu"
+    "message": "Vítejte v Curserinthu"
   },
   "app.world.server-modal.placeholder-address": {
     "message": "priklad.modrinth.gg"

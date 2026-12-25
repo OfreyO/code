@@ -131,21 +131,6 @@
   "app.action-bar.view-logs": {
     "message": "Pregledaj dnevnike"
   },
-  "app.ads-consent.accept": {
-    "message": "Prihvati sve"
-  },
-  "app.ads-consent.body": {
-    "message": "Reklame omogućavaju da Modrinth radi i finansiraju isplate kreatorima. Naši partneri mogu da čuvaju i koriste kolačiće u aplikaciji da bi personalizovali reklame i merili performanse."
-  },
-  "app.ads-consent.manage": {
-    "message": "Upravljaj podešavanjima"
-  },
-  "app.ads-consent.reject": {
-    "message": "Odbij sve"
-  },
-  "app.ads-consent.title": {
-    "message": "Tvoja bezbednost i kako reklame pomažu Modrinth-u"
-  },
   "app.appearance-settings.compact-mode.description": {
     "message": "Prikaži biblioteku instanci u kompaktnom rasporedu."
   },
@@ -165,7 +150,7 @@
     "message": "Sakrij ime"
   },
   "app.appearance-settings.minimize-launcher.description": {
-    "message": "Smanji Modrinth App kada se Minecraft pokrene."
+    "message": "Smanji Curserinth App kada se Minecraft pokrene."
   },
   "app.appearance-settings.minimize-launcher.title": {
     "message": "Smanji aplikaciju"
@@ -933,7 +918,7 @@
     "message": "Opozovi objavljivanje i napusti {count} deljenih instanci"
   },
   "app.library.unpublish-shared-instance.modal.admonition-body": {
-    "message": "{count, plural, one {Ovim će deljena instanca biti izbrisana sa Modrinthovih servera. Korisnici koji je koriste u aplikaciji Modrinth prestaće da dobijaju ažuriranja, a instanca će biti uklonjena iz tvoje biblioteke.} few {Ovim će deljene instance biti izbrisane sa Modrinthovih servera. Korisnici koji ih koriste u aplikaciji Modrinth prestaće da dobijaju ažuriranja, a instance će biti uklonjene iz tvoje biblioteke.} other {Ovim će deljene instance biti izbrisane sa Modrinthovih servera. Korisnici koji ih koriste u aplikaciji Modrinth prestaće da dobijaju ažuriranja, a instance će biti uklonjene iz tvoje biblioteke.}}"
+    "message": "{count, plural, one {Ovim će deljena instanca biti izbrisana sa Modrinthovih servera. Korisnici koji je koriste u aplikaciji Curserinth prestaće da dobijaju ažuriranja, a instanca će biti uklonjena iz tvoje biblioteke.} few {Ovim će deljene instance biti izbrisane sa Modrinthovih servera. Korisnici koji ih koriste u aplikaciji Curserinth prestaće da dobijaju ažuriranja, a instance će biti uklonjene iz tvoje biblioteke.} other {Ovim će deljene instance biti izbrisane sa Modrinthovih servera. Korisnici koji ih koriste u aplikaciji Curserinth prestaće da dobijaju ažuriranja, a instance će biti uklonjene iz tvoje biblioteke.}}"
   },
   "app.library.unpublish-shared-instance.modal.admonition-header": {
     "message": "{count, plural, one {Povlačenje deljene instance iz objave} few {Povlačenje # deljene instance iz objave} other {Povlačenje # deljenih instanci iz objave}}"
@@ -1155,13 +1140,13 @@
     "message": "Selektor skina"
   },
   "app.update-popup.body.download-complete": {
-    "message": "Preuzimanje Modrinth aplikacije v{version} je završeno. Ponovo učitaj da bi ažurirao sada ili automatski kada zatvoriš Modrinth aplikaciju."
+    "message": "Preuzimanje Curserinth aplikacije v{version} je završeno. Ponovo učitaj da bi ažurirao sada ili automatski kada zatvoriš Curserinth aplikaciju."
   },
   "app.update-popup.body.linux": {
-    "message": "Dostupna je Modrinth aplikacija v{version}. Koristi menadžer paketa da bi ažurirao za najnovije funkcije i ispravke!"
+    "message": "Dostupna je Curserinth aplikacija v{version}. Koristi menadžer paketa da bi ažurirao za najnovije funkcije i ispravke!"
   },
   "app.update-popup.body.metered": {
-    "message": "Modrinth aplikacija v{version} je sada dostupna! Pošto si na mreži sa ograničenjem interneta, nismo je automatski preuzeli."
+    "message": "Curserinth aplikacija v{version} je sada dostupna! Pošto si na mreži sa ograničenjem interneta, nismo je automatski preuzeli."
   },
   "app.update-popup.changelog": {
     "message": "Spisak promena"

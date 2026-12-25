@@ -1,3 +1,4 @@
+import type { Labrinth } from '@modrinth/api-client'
 import type { ComputedRef, Ref } from 'vue'
 
 import type { ButtonMenuOption } from '#ui/components/base/buttons'
@@ -27,6 +28,10 @@ export interface ContentDependencyWarning {
 }
 
 export interface ContentManagerContext {
+	externalUpdates?: {
+		matches: (projectId: string) => boolean
+		versions: (projectId: string) => Promise<Labrinth.Versions.v2.Version[]>
+	}
 	// Data
 	items: Ref<ContentItem[]> | ComputedRef<ContentItem[]>
 	loading: Ref<boolean>

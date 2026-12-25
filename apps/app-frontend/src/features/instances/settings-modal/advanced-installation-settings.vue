@@ -38,6 +38,7 @@ const relinkModal = ref<InstanceType<typeof RelinkSharedInstanceModal>>()
 const nonRelinkableLinkTypes = new Set([
 	'shared_instance',
 	'imported_modpack',
+	'curseforge_modpack',
 	'server_project',
 	'server_project_modpack',
 	'modrinth_hosting',
